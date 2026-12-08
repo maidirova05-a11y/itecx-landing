@@ -1,0 +1,62 @@
+name: Deploy
+
+# Автодеплой на свой сервер (itecx.kz → nginx → Docker, /opt/apps/itecx).
+# Запускается, когда CI на main прошёл успешно — сломанная сборка не уедет
+# на сайт. Можно запустить и вручную: Actions → Deploy → Run workflow.
+#
+# Ключ в секретах может только одно: запустить /usr/local/bin/itecx-deploy
+# на сервере (принудительная команда в authorized_keys, см. DEPLOY-DOCKER.md).
+# Пока секреты не заданы, workflow ничего не делает.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: production
+    env:
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+    steps:
+      - name: Секреты не заданы — пропускаем
+        if: env.DEPLOY_HOST == ''
+        run: echo "::notice::DEPLOY_HOST не задан, деплой пропущен (см. DEPLOY-DOCKER.md)"
+
+      - name: Деплой на сервер
+        if: env.DEPLOY_HOST != ''
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER || 'root' }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          # Команду выбирает сервер (command= в authorized_keys), здесь она не передаётся.
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            "$DEPLOY_USER@$DEPLOY_HOST"
+
+      - name: Проверка сайта
+        if: env.DEPLOY_HOST != ''
+        run: |
+          for p in / /polozhenie /guide; do
+            for i in $(seq 1 20); do
+              code=$(curl -s -o /dev/null -w '%{http_code}' "https://itecx.kz$p") && [ "$code" = 200 ] && break
+              sleep 5
+            done
+            echo "$p → $code"; [ "$code" = 200 ]
+          done
