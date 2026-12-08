@@ -24,7 +24,7 @@ export const en: Content = {
     kicker: 'About the congress',
     title: 'The First Fibonacci International Congress on Engineering, Technology, and Mathematics',
     fullName: 'Known as ITECX',
-    text: 'A scientific platform where school students, university students, and teachers present their research, join discussions, and meet like-minded people from universities around the world.',
+    text: 'A scientific platform where school students, university students, and teachers present their research, join discussions, and meet like-minded people from universities around the world. Organised by the Astana Daryny Center and the international education company AZ GROUP LLC.',
   },
 
   mission: {
@@ -50,19 +50,27 @@ export const en: Content = {
     kicker: 'Participation formats',
     title: 'Two tracks — one scientific standard',
     categoriesLabel: 'Fields',
-    categories: ['Educational technology', 'Science', 'Mathematics', 'Engineering'],
+    categories: [
+      'Engineering and technology',
+      'Information technology',
+      'Mathematics and applied mathematics',
+      'Robotics',
+      'Artificial intelligence',
+      'Environmental and sustainable technologies',
+      'Innovation in education',
+    ],
     tracks: [
       {
         name: 'ITECX college',
-        audience: 'School students, grades 3–11',
-        text: 'Present their research papers and projects.',
-        path: ['School stage', 'National congress', 'Final in Italy'],
+        audience: 'School students, grades 3–11(12)',
+        text: 'Present research papers and projects — individually or in a team of up to 5 with a research supervisor.',
+        path: ['School stage', 'National congress', 'World final in Rome'],
       },
       {
         name: 'ITECX academic',
-        audience: 'University students, lecturers, and professors',
+        audience: 'College and university students, teachers and faculty',
         text: 'Give research talks and share their work with the academic community.',
-        path: ['National congress', 'Final in Italy'],
+        path: ['National congress', 'World final in Rome'],
       },
     ],
   },
@@ -79,11 +87,11 @@ export const en: Content = {
       {
         step: '02',
         title: 'National congress',
-        text: 'A jury of educators and scientists evaluates the work. The best projects advance to the international final.',
+        text: 'An expert jury scores the work on a 75-point scale. Winners and prize-winners receive Astana Daryny Center diplomas and the right to take part in the world final.',
       },
       {
         step: '03',
-        title: 'Final in Italy',
+        title: 'World final in Rome',
         text: 'A talk and a poster in English before scientists and students from many countries.',
       },
     ],
@@ -92,8 +100,8 @@ export const en: Content = {
 
   italyStage: {
     kicker: 'International stage',
-    title: 'The final takes place in Italy',
-    text: 'Projects that pass the national selection are invited to Italy. An extended jury evaluates them against academic standards.',
+    title: 'The world final is in Rome',
+    text: 'Winners and prize-winners of the national congress earn the right to take part in the world final in Rome. The organisers announce the terms, registration and logistics separately.',
     publicationTitle: 'Publication in Fibonacci',
     publication:
       'The best works of the final are considered for publication in the indexed scientific journal Fibonacci.',
@@ -107,7 +115,7 @@ export const en: Content = {
         value: '4',
         unit: 'sections',
         title: 'Research paper',
-        text: 'Introduction, methodology, results, and conclusions.',
+        text: 'Research aim, methodology, results, and conclusions.',
       },
       {
         value: '10',
@@ -117,15 +125,19 @@ export const en: Content = {
       },
       {
         value: '5',
-        unit: 'min',
-        title: 'Poster',
-        text: 'A poster defense with visual materials.',
+        unit: 'people',
+        title: 'Team',
+        text: 'Take part on your own or in a team of up to 5 with a research supervisor.',
       },
     ],
     rules: [
       {
+        title: 'Poster',
+        text: 'The project is presented as a poster with visual and text materials.',
+      },
+      {
         title: 'Language',
-        text: 'Your native language at the national stage, English at the international one.',
+        text: 'The congress working languages are Kazakh, Russian and English. The world final is in English.',
       },
       {
         title: 'Originality',
@@ -137,14 +149,11 @@ export const en: Content = {
   criteria: {
     kicker: 'Criteria',
     title: 'How projects are evaluated',
-    intro: 'The jury evaluates every work against six objective criteria.',
+    intro: 'The jury scores each work in three areas, each with five criteria rated from 1 to 5. The maximum is 75 points and the pass mark is 40. Ties are decided by the Research work area.',
     items: [
-      { title: 'Scientific depth', text: 'Hypothesis, data analysis, and reliability of results.', aspects: ['Hypothesis formulation', 'Data analysis', 'Reliability of results'] },
-      { title: 'Innovation', text: 'A creative approach and use of new technology.', aspects: ['Innovative approach', 'New technologies'] },
-      { title: 'Contribution to education', text: 'How applicable the results are to learning.', aspects: [] },
-      { title: 'Research methods', text: 'How sound and reliable the chosen methods are.', aspects: [] },
-      { title: 'Presentation', text: 'Clarity and persuasiveness of the talk.', aspects: [] },
-      { title: 'Research paper', text: 'Structure, writing quality, and compliance with academic standards.', aspects: [] },
+      { title: 'Research work', text: 'Up to 25 points: how sound and reliable the aim, methods and results are.', aspects: ['Aim and hypothesis', 'Methodology', 'Reliability of results', 'Depth of the topic', 'Results match the aims'] },
+      { title: 'Design and visualisation', text: 'Up to 25 points: how well the slides and poster explain the research.', aspects: ['Slide and poster structure', 'Visual clarity', 'Logical structure', 'Spelling, grammar and academic style', 'Practical application'] },
+      { title: 'Presentation and public defence', text: 'Up to 25 points: how the participant presents and answers the jury’s questions.', aspects: ['Confidence and persuasiveness', 'Intonation, pace and body language', 'Command of materials and equipment', 'Answers to jury questions', 'Openness to criticism'] },
     ],
   },
 
@@ -167,7 +176,7 @@ export const en: Content = {
         title: 'Research paper',
         steps: [
           { title: 'Drawing conclusions', hint: 'Answer the original question: was the hypothesis confirmed?' },
-          { title: 'Writing the research paper', hint: 'Introduction, methodology, results, and conclusions.' },
+          { title: 'Writing the research paper', hint: 'Research aim, methodology, results, and conclusions.' },
           { title: 'Getting feedback', hint: 'Show the work to your mentor and address the comments.' },
         ],
       },
@@ -175,7 +184,7 @@ export const en: Content = {
         title: 'Defense',
         steps: [
           { title: 'Preparing the presentation', hint: 'A talk of up to 10 minutes with a clear structure.' },
-          { title: 'Preparing the poster', hint: 'A visual board for the five-minute defense.' },
+          { title: 'Preparing the poster', hint: 'A visual board with images and text.' },
           { title: 'Submitting the application', hint: 'Register for the congress through the form on the site.' },
         ],
       },
@@ -185,14 +194,14 @@ export const en: Content = {
   guideTeaser: {
     kicker: 'Participant guide',
     title: 'How to build a project — and how it’s judged',
-    text: '12 steps from choosing a topic to applying and the jury’s 6 criteria — on a separate page.',
+    text: '12 steps from choosing a topic to applying and the jury’s 3 scoring areas (up to 75 points) — on a separate page.',
     cta: 'Open the guide',
   },
 
   guide: {
     kicker: 'Participant guide',
     title: 'How to build a project — and how it’s judged',
-    lead: '12 steps from idea to application and the 6 criteria the jury uses.',
+    lead: '12 steps from idea to application and the 3 scoring areas the jury uses.',
     stepsLink: 'Steps',
     criteriaLink: 'Criteria',
     phaseLabel: 'Phase',
@@ -200,7 +209,7 @@ export const en: Content = {
     ctaText: 'Register — the organizers will tell you about the upcoming stage.',
     seo: {
       title: 'Participant guide — ITECX',
-      description: 'How to prepare a research project for the ITECX congress: 12 steps from choosing a topic to applying, and the 6 criteria the jury uses.',
+      description: 'How to prepare a research project for the ITECX congress: 12 steps from choosing a topic to applying, and the jury’s 3 scoring areas — up to 75 points.',
     },
   },
 
@@ -211,11 +220,11 @@ export const en: Content = {
     items: [
       {
         q: 'Who can take part in the ITECX congress?',
-        a: 'ITECX college is for school students in grades 3–11, ITECX academic is for university students, lecturers, and professors. The fields are shared: educational technology, science, mathematics, and engineering.',
+        a: 'ITECX college is for school students in grades 3–11(12); ITECX academic is for college and university students, school and college teachers, and university faculty, including Doctors of Science and PhD holders. You can take part individually or in a team of up to 5 with a research supervisor. Fields: engineering and technology, information technology, mathematics and applied mathematics, robotics, artificial intelligence, environmental and sustainable technologies, and innovation in education.',
       },
       {
         q: 'What stages does the congress consist of?',
-        a: 'For school students: the school stage, the national congress, and the international final in Italy. The academic format starts directly at the national stage.',
+        a: 'For school students: the school stage, the national congress, and the world final in Rome. The academic format starts directly at the national stage.',
       },
       {
         q: 'How can a school or a teacher take part?',
@@ -223,27 +232,27 @@ export const en: Content = {
       },
       {
         q: 'Which language should I present in?',
-        a: 'Your native language at the national stage, English at the international final.',
+        a: 'The congress working languages are Kazakh, Russian and English. The world final is in English.',
       },
       {
         q: 'What does a participant need to prepare?',
-        a: 'A research paper with four sections (introduction, methodology, results, conclusions), an oral talk of up to 10 minutes, and a poster — its defense takes 5 minutes.',
+        a: 'A research paper (abstract) covering the research aim, methodology, results and conclusions, an oral talk of up to 10 minutes, and a poster with visual and text materials.',
       },
       {
         q: 'How are projects evaluated?',
-        a: 'Scientific depth, innovation, contribution to education, research methods, presentation skills, and the quality of the research paper.',
+        a: 'The jury scores three areas worth 25 points each: research work, design and visualisation, and presentation and public defence. Each area has five criteria rated from 1 to 5. The maximum is 75 points and the pass mark is 40.',
       },
       {
         q: 'Is the participant’s research paper published?',
-        a: 'The best works of the international final are considered for publication in the indexed Fibonacci scientific journal. Participants prepare the paper in advance — introduction, methodology, results, and conclusions — and the jury scores it as a separate criterion.',
+        a: 'The best works of the international final are considered for publication in the indexed Fibonacci scientific journal. Participants prepare the paper in advance — research aim, methodology, results, and conclusions.',
       },
       {
-        q: 'How do I get to the final in Italy?',
-        a: 'Projects that pass the national selection are invited to Italy. At the final, participants present a talk and a poster in English, and an extended jury evaluates the work against academic standards.',
+        q: 'How do I get to the world final in Rome?',
+        a: 'Winners and prize-winners of the congress earn the right to take part in the world final in Rome. The pass mark for selection is 40 out of 75. The organisers announce the terms, registration and logistics separately.',
       },
       {
         q: 'What do participants gain?',
-        a: 'The best works of the final are considered for publication in the indexed Fibonacci scientific journal. Participants also gain experience in academic discussion and meet researchers from other countries.',
+        a: 'All participants receive certificates. Winners and prize-winners receive 1st, 2nd and 3rd degree diplomas of the Astana Daryny Center (via jetistik.kz) and the right to take part in the world final in Rome. The best works of the final are considered for publication in the Fibonacci journal.',
       },
       {
         q: 'How much does participation cost?',
@@ -251,7 +260,11 @@ export const en: Content = {
       },
       {
         q: 'How do I apply?',
-        a: 'Click “Register” — it opens the registration form. The organizers will get in touch and explain the upcoming stage and deadlines.',
+        a: 'Click “Register” — it opens the online form. Registration is required and runs within the deadlines in the information letter; the number of projects for the 2026–2027 academic year is limited to 40. The organizers will get in touch about the upcoming stage.',
+      },
+      {
+        q: 'Where can I read the official congress rules?',
+        a: 'In the Congress Regulations at itecx.kz/en/polozhenie, where you can also download the signed document.',
       },
     ],
   },
@@ -571,6 +584,195 @@ export const en: Content = {
     },
   },
 
+  polozhenie: {
+    kicker: 'Official document',
+    title: 'Congress Regulations',
+    fullName: 'ITECX — Fibonacci International Congress on Engineering, Technology and Mathematics',
+    intro:
+      'Purpose, objectives, participants, fields, formats, procedure, evaluation criteria and awards of the ITECX International Scientific Congress. This is an English translation; the signed Kazakh and Russian versions are authoritative.',
+    approval: [
+      { label: 'Approved by', value: 'Head of the Astana Daryny Center for Identifying and Supporting Gifted Children and Talented Youth, Zh. Beisenbaeva' },
+      { label: 'Agreed by', value: 'General Director of AZ GROUP LLC, A. Zapir' },
+      { label: 'Date', value: '9 September 2026' },
+    ],
+    pdfCta: 'Download the original (PDF)',
+    pdfNote: 'Signed and stamped scan, in Kazakh and Russian · 2.7 MB',
+    tocTitle: 'Contents',
+    rights: '© ITECX. Astana Daryny Center and AZ GROUP LLC.',
+    sections: [
+      {
+        id: 'polozhenie-s1',
+        title: 'General provisions',
+        blocks: [
+          '1.1. These Regulations set out the purpose, objectives and the procedure for organising and holding the International Scientific Congress “ITECX – Fibonacci International Congress on Engineering, Technology and Mathematics” (the Congress).',
+          '1.2. The Congress is an international scientific and educational event aimed at developing the research activity of learners in engineering, technology and mathematics.',
+          '1.3. The Congress is organised by the Astana Daryny Center for Identifying and Supporting Gifted Children and Talented Youth and the international education company AZ GROUP LLC.',
+          '1.4. The Congress is held for participants from educational organisations of the Republic of Kazakhstan.',
+          '1.5. The Congress is held in person or in a hybrid format (using distance learning technologies where necessary).',
+          '1.6. Working languages of the Congress: Kazakh, English and Russian.',
+        ],
+      },
+      {
+        id: 'polozhenie-s2',
+        title: 'Purpose and objectives',
+        blocks: [
+          '2.1. Purpose: to create conditions for developing the research potential of school pupils, college and university students, school and college teachers and university faculty, and to stimulate their interest in scientific and innovative work in STEAM fields.',
+          '2.2. Objectives:',
+          [
+            'to identify and support gifted young people in science and technology;',
+            'to develop skills in scientific research, analysis and academic writing;',
+            'to build learners’ skills in public speaking and presenting research results;',
+            'to promote engineering and technology fields;',
+            'to develop international cooperation and academic exchange;',
+            'to help integrate educational initiatives into the international scientific community.',
+          ],
+        ],
+      },
+      {
+        id: 'polozhenie-s3',
+        title: 'Participants',
+        blocks: [
+          '3.1. The following may take part in the Congress:',
+          [
+            'pupils of grades 3–11(12) of secondary education organisations;',
+            'students of technical and vocational education organisations (colleges);',
+            'university students;',
+            'school and college teachers;',
+            'university faculty, including Doctors of Science and PhD holders.',
+          ],
+          '3.2. Participation is individual or in a team of no more than 5 (five) people.',
+          '3.3. Each team is accompanied by a research supervisor.',
+          '3.4. The total number of projects for the 2026–2027 academic year is limited to no more than 40 (forty).',
+        ],
+      },
+      {
+        id: 'polozhenie-s4',
+        title: 'Fields of the Congress',
+        blocks: [
+          'The Congress is held in the following fields:',
+          [
+            'engineering and technology;',
+            'information technology;',
+            'mathematics and applied mathematics;',
+            'robotics;',
+            'artificial intelligence;',
+            'environmental and sustainable technologies;',
+            'innovation in education.',
+          ],
+        ],
+      },
+      {
+        id: 'polozhenie-s5',
+        title: 'Participation formats',
+        blocks: [
+          '5. Projects may be presented at the Congress in the following formats:',
+          [
+            '5.1. Oral presentation: a talk of up to 10 minutes.',
+            '5.2. Poster defence: presenting the project as a poster with visual and text materials.',
+            '5.3. Scientific paper (Abstract): a short scientific work covering the research aim, methodology, results and conclusions.',
+          ],
+        ],
+      },
+      {
+        id: 'polozhenie-s6',
+        title: 'Procedure',
+        blocks: [
+          '6.1. The Congress is held on the dates stated in the organisers’ information letter.',
+          '6.2. To take part, each participant or team must complete online registration within the set deadline.',
+          '6.3. Participants register through a dedicated online form. Registration link: https://forms.gle/VxPersagmTDMprSz7',
+          '6.4. When registering, participants must provide all the information and materials required by these Regulations, complete and accurate.',
+          '6.5. The participant and/or team members are responsible for the accuracy of the information given in the registration form.',
+          '6.6. Participants who have not registered are not admitted to the Congress.',
+          '6.7. Participants present their projects in the field they have chosen.',
+          '6.8. Projects are evaluated by an expert jury.',
+        ],
+      },
+      {
+        id: 'polozhenie-s7',
+        title: 'Evaluation criteria',
+        blocks: [
+          '7.1. Jury members evaluate the research projects submitted to the Congress in three main areas. Each criterion is scored from 1 to 5 points.',
+          '7.1.1. Research work — up to 25 points:',
+          [
+            'clear statement of the research aim and hypothesis;',
+            'methodology suited to the research topic and clearly described;',
+            'scientific soundness and reliability of the results;',
+            'depth and thoroughness in covering the research topic;',
+            'results consistent with the stated aims and objectives.',
+          ],
+          '7.1.2. Design and visualisation — up to 25 points:',
+          [
+            'well-structured, professional slides and/or poster;',
+            'visual materials that help the audience understand the research topic;',
+            'a logical presentation structure;',
+            'correct spelling, grammar and academic style;',
+            'clear presentation of the practical application of the results.',
+          ],
+          '7.1.3. Presentation and public defence — up to 25 points:',
+          [
+            'confident and persuasive delivery;',
+            'effective use of intonation, pace and body language;',
+            'confident command of the presentation materials and equipment;',
+            'precise, complete and substantive answers to the jury’s questions;',
+            'openness to criticism and recommendations.',
+          ],
+          '7.2. Each individual criterion is scored on a scale from 1 to 5:',
+          [
+            '5 points — the criterion is fully met at a high level;',
+            '4 points — the criterion is met at a good level with minor shortcomings;',
+            '3 points — the criterion is met at a satisfactory level;',
+            '2 points — the criterion is partly met with significant shortcomings;',
+            '1 point — the criterion is met at an insufficient level.',
+          ],
+          '7.3. A participant’s final score is the sum of the points in the three areas.',
+          '7.4. The maximum score is 75 points.',
+          '7.5. The pass mark for the next stage of the Congress and/or for prize places is 40 points.',
+          '7.6. If final scores are tied, the jury gives priority to the results in the “Research work” area.',
+        ],
+      },
+      {
+        id: 'polozhenie-s8',
+        title: 'Jury',
+        blocks: [
+          '8.1. The jury includes members of the scientific community, teachers and STEAM experts.',
+          '8.2. The jury:',
+          [
+            'evaluates the projects;',
+            'reviews the submitted materials;',
+            'asks participants questions (other listeners do not take part in the discussion);',
+            'decides on the prize places;',
+            'records the results in the prescribed form.',
+          ],
+        ],
+      },
+      {
+        id: 'polozhenie-s9',
+        title: 'Results and awards',
+        blocks: [
+          '9.1. Winners and prize-winners are determined at the end of the Congress.',
+          '9.2. Participants receive participation certificates.',
+          '9.3. Winners and prize-winners earn the right to take part in the world final in Rome, Italy, and receive 1st, 2nd and 3rd degree diplomas of the Astana Daryny Center (via jetistik.kz).',
+          '9.4. The terms of participation in the world final, including registration and organisational matters, are set separately by the organisers.',
+        ],
+      },
+      {
+        id: 'polozhenie-s10',
+        title: 'Final provisions',
+        blocks: [
+          '10.1. Taking part in the Congress means accepting these Regulations.',
+          '10.2. The organiser reserves the right to amend and supplement these Regulations.',
+          '10.3. By submitting an application, participants consent to the processing of the personal data requested.',
+          '10.4. Further and up-to-date information about the Congress, including the programme, dates, terms of participation and organisational matters, is published on the official Congress website: https://itecx.kz/',
+        ],
+      },
+    ],
+    seo: {
+      title: 'ITECX Congress Regulations',
+      description:
+        'Official regulations of the ITECX International Scientific Congress: participants, fields, formats, procedure, evaluation criteria and awards.',
+    },
+  },
+
   ui: {
     skipLink: 'Skip to content',
     menuOpen: 'Open menu',
@@ -581,6 +783,7 @@ export const en: Content = {
     applyCta: 'Register',
     privacyLink: 'Privacy Policy',
     offerLink: 'Public Offer',
+    regulationsLink: 'Congress Regulations',
   },
 
   seo: {
@@ -589,13 +792,16 @@ export const en: Content = {
     description:
       'International science congress for school students (grades 3–11), university students and researchers: stages in Kazakhstan, final in Italy, Fibonacci journal.',
     keywords:
-      'ITECX, ITECX 2026, international science congress for school students, international science congress for school students 2026, international scientific congress, scientific congress, student research conference Kazakhstan, science project competition for high school students, science project competition for school students 2026-2027, international science conference for students, research conference for university students, conference for college students, conference for lecturers and professors, student research project, research paper for school students, how to write a research paper as a student, science project topics for students, publish a research paper as a student, publish a research paper, student research journal, international conference with publication, Fibonacci scientific journal, Fibonacci congress, First Fibonacci International Congress on Engineering Technology and Mathematics, science project defense, poster presentation, oral presentation in English, science competition for school students, engineering project competition, STEM project, STEM congress Italy final, educational technology, engineering, technology, mathematics, science competition for grades 3–11, research supervisor for school students, conference for teachers, school participation in an international congress, school stage of the congress, national congress Kazakhstan, congress in Italy, science final in Italy, final in Italy, ITECX college, ITECX academic, Kazakhstan, science conference Astana, register for a science conference, how to apply to a science congress, research project evaluation criteria, participant guide for a science congress',
+      'ITECX, ITECX 2026, international science congress for school students, international science congress for school students 2026, international scientific congress, scientific congress, student research conference Kazakhstan, science project competition for high school students, science project competition for school students 2026-2027, international science conference for students, research conference for university students, conference for college students, conference for lecturers and professors, student research project, research paper for school students, how to write a research paper as a student, science project topics for students, publish a research paper as a student, publish a research paper, student research journal, international conference with publication, Fibonacci scientific journal, Fibonacci congress, First Fibonacci International Congress on Engineering Technology and Mathematics, science project defense, poster presentation, oral presentation in English, science competition for school students, engineering project competition, STEM project, STEM congress Italy final, educational technology, engineering, technology, mathematics, robotics, artificial intelligence, information technology, science competition for grades 3–11, research supervisor for school students, conference for teachers, school participation in an international congress, school stage of the congress, national congress Kazakhstan, congress in Italy, science final in Italy, final in Italy, ITECX college, ITECX academic, Kazakhstan, science conference Astana, register for a science conference, how to apply to a science congress, research project evaluation criteria, participant guide for a science congress',
     knowsAbout: [
-      'Educational technology',
-      'Science',
-      'Mathematics',
-      'Engineering',
-      'STEM education',
+      'Engineering and technology',
+      'Information technology',
+      'Mathematics and applied mathematics',
+      'Robotics',
+      'Artificial intelligence',
+      'Environmental and sustainable technologies',
+      'Innovation in education',
+      'STEAM education',
       'School student research projects',
       'University student research',
       'Research papers and publications',

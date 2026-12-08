@@ -129,11 +129,18 @@ export function readSavedLang(): Lang {
 const SITE_URL = 'https://itecx.kz'
 
 /** Страницы сайта: лендинг, руководство участника (/guide), политика
- * конфиденциальности (/privacy) и публичная оферта (/oferta).
+ * конфиденциальности (/privacy), публичная оферта (/oferta) и положение о
+ * конгрессе (/polozhenie).
  * Роутера в проекте нет — страница выбирается по pathname в main.tsx. */
-export type Page = 'home' | 'guide' | 'privacy' | 'oferta'
+export type Page = 'home' | 'guide' | 'privacy' | 'oferta' | 'polozhenie'
 
-const PAGE_PATH: Record<Page, string> = { home: '', guide: '/guide', privacy: '/privacy', oferta: '/oferta' }
+const PAGE_PATH: Record<Page, string> = {
+  home: '',
+  guide: '/guide',
+  privacy: '/privacy',
+  oferta: '/oferta',
+  polozhenie: '/polozhenie',
+}
 
 /**
  * Адрес страницы на нужном языке: / · /kk · /en/privacy и т.д.
@@ -153,6 +160,7 @@ export function seoForPage(c: Content, page: Page) {
   if (page === 'privacy') return { ...c.seo, ...c.privacy.seo }
   if (page === 'guide') return { ...c.seo, ...c.guide.seo }
   if (page === 'oferta') return { ...c.seo, ...c.oferta.seo }
+  if (page === 'polozhenie') return { ...c.seo, ...c.polozhenie.seo }
   return c.seo
 }
 

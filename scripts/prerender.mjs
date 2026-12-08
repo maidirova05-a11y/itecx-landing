@@ -9,6 +9,7 @@
  *   index.html · index.kk.html · index.en.html
  *   privacy.html · privacy.kk.html · privacy.en.html
  *   oferta.html · oferta.kk.html · oferta.en.html
+ *   polozhenie.html · polozhenie.kk.html · polozhenie.en.html
  * Русские версии отдаются по чистому адресу, остальные — по ?lang= через
  * rewrite (vercel.json на Vercel, server/index.mjs на VPS). Благодаря этому
  * у каждой языковой версии есть свой готовый HTML со своими title, canonical,
@@ -62,6 +63,7 @@ const PAGE_MODULE = {
   guide: 'src/guide/GuidePage.tsx',
   privacy: 'src/privacy/PrivacyPage.tsx',
   oferta: 'src/oferta/OfertaPage.tsx',
+  polozhenie: 'src/polozhenie/PolozheniePage.tsx',
 }
 const dictionaryModule = (lang) => `src/i18n/${lang}.ts`
 
