@@ -5,6 +5,7 @@ import App from './App.tsx'
 import { GuidePage } from './guide/GuidePage.tsx'
 import { PrivacyPage } from './privacy/PrivacyPage.tsx'
 import { OfertaPage } from './oferta/OfertaPage.tsx'
+import { PolozheniePage } from './polozhenie/PolozheniePage.tsx'
 import { ru } from './i18n/ru'
 import { en } from './i18n/en'
 import { kk } from './i18n/kk'
@@ -14,7 +15,13 @@ import { registerDictionaries, seoForPage, type Lang, type Page } from './i18n'
 // В браузере словари и страницы грузятся чанками (i18n/index.tsx, pages.ts);
 // при сборке всё нужно сразу и синхронно.
 registerDictionaries({ ru, kk, en })
-const PAGES: Record<Page, ComponentType> = { home: App, guide: GuidePage, privacy: PrivacyPage, oferta: OfertaPage }
+const PAGES: Record<Page, ComponentType> = {
+  home: App,
+  guide: GuidePage,
+  privacy: PrivacyPage,
+  oferta: OfertaPage,
+  polozhenie: PolozheniePage,
+}
 
 /** Отдаёт разметку страницы на нужном языке. Вызывается при сборке из
  * scripts/prerender.mjs — по файлу на каждую пару «страница × язык», чтобы
@@ -47,11 +54,18 @@ const LAST_MODIFIED: Record<Page, string> = {
   guide: '2026-10-12',
   privacy: '2026-10-25',
   oferta: '2026-10-12',
+  polozhenie: '2026-12-08',
 }
 
 const dictionaries: Record<Lang, Content> = { ru, kk, en }
 const LANGS: Lang[] = ['ru', 'kk', 'en']
-const PAGE_PATH: Record<Page, string> = { home: '', guide: '/guide', privacy: '/privacy', oferta: '/oferta' }
+const PAGE_PATH: Record<Page, string> = {
+  home: '',
+  guide: '/guide',
+  privacy: '/privacy',
+  oferta: '/oferta',
+  polozhenie: '/polozhenie',
+}
 
 /** Канонический адрес: / · /kk · /en/privacy. Должен совпадать с pathFor()
  * в i18n/index.tsx, иначе клиент после гидратации перепишет canonical на
@@ -150,7 +164,7 @@ function pageGraph(page: Page, lang: Lang) {
   // Event-разметку сознательно не добавляем: точных дат этапов на сайте нет,
   // а выдуманные даты поисковик расценит как недостоверные данные (см. SEO.md).
 
-  if (page === 'privacy' || page === 'guide' || page === 'oferta') {
+  if (page !== 'home') {
     return [
       webPage,
       {
@@ -161,7 +175,7 @@ function pageGraph(page: Page, lang: Lang) {
           {
             '@type': 'ListItem',
             position: 2,
-            name: page === 'guide' ? c.guide.kicker : page === 'oferta' ? c.oferta.title : c.privacy.title,
+            name: { guide: c.guide.kicker, oferta: c.oferta.title, polozhenie: c.polozhenie.title, privacy: c.privacy.title }[page],
             item: url,
           },
         ],
@@ -217,7 +231,7 @@ export interface PrerenderTarget {
   lastmod: string
 }
 
-export const targets: PrerenderTarget[] = (['home', 'guide', 'privacy', 'oferta'] as Page[]).flatMap((page) =>
+export const targets: PrerenderTarget[] = (['home', 'guide', 'privacy', 'oferta', 'polozhenie'] as Page[]).flatMap((page) =>
   LANGS.map((lang) => {
     const c = dictionaries[lang]
     const seo = seoFor(page, lang)
@@ -259,8 +273,8 @@ export const targets: PrerenderTarget[] = (['home', 'guide', 'privacy', 'oferta'
  * сами HTML-файлы, — разъехаться им негде.
  */
 export function buildSitemap(): string {
-  const priority = (t: PrerenderTarget) => ({ home: '1.0', guide: '0.7', privacy: '0.3', oferta: '0.3' })[t.page]
-  const changefreq = (t: PrerenderTarget) => ({ home: 'weekly', guide: 'monthly', privacy: 'yearly', oferta: 'yearly' })[t.page]
+  const priority = (t: PrerenderTarget) => ({ home: '1.0', guide: '0.7', privacy: '0.3', oferta: '0.3', polozhenie: '0.6' })[t.page]
+  const changefreq = (t: PrerenderTarget) => ({ home: 'weekly', guide: 'monthly', privacy: 'yearly', oferta: 'yearly', polozhenie: 'yearly' })[t.page]
 
   const urls = targets
     .map((t) => {

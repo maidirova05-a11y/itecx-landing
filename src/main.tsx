@@ -24,7 +24,17 @@ const isPrivacy = currentPath === '/privacy' || /^\/privacy\.(ru|kk|en)\.html$/.
 const isGuide = currentPath === '/guide' || /^\/guide\.(ru|kk|en)\.html$/.test(currentPath)
 // Публичная оферта — так же, запечённые dist/oferta.html, oferta.kk.html…
 const isOferta = currentPath === '/oferta' || /^\/oferta\.(ru|kk|en)\.html$/.test(currentPath)
-const page = isPrivacy ? 'privacy' : isGuide ? 'guide' : isOferta ? 'oferta' : 'home'
+// Положение о конгрессе — так же, запечённые dist/polozhenie.html, polozhenie.kk.html…
+const isPolozhenie = currentPath === '/polozhenie' || /^\/polozhenie\.(ru|kk|en)\.html$/.test(currentPath)
+const page = isPrivacy
+  ? 'privacy'
+  : isGuide
+    ? 'guide'
+    : isOferta
+      ? 'oferta'
+      : isPolozhenie
+        ? 'polozhenie'
+        : 'home'
 
 // Панель организатора не должна попадать в поисковую выдачу: перекрываем
 // глобальный robots-тег на noindex именно для /admin (в robots.txt она тоже

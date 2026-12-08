@@ -571,6 +571,195 @@ export const en: Content = {
     },
   },
 
+  polozhenie: {
+    kicker: 'Official document',
+    title: 'Congress Regulations',
+    fullName: 'ITECX — Fibonacci International Congress on Engineering, Technology and Mathematics',
+    intro:
+      'Purpose, objectives, participants, fields, formats, procedure, evaluation criteria and awards of the ITECX International Scientific Congress. This is an English translation; the signed Kazakh and Russian versions are authoritative.',
+    approval: [
+      { label: 'Approved by', value: 'Head of the Astana Daryny Center for Identifying and Supporting Gifted Children and Talented Youth, Zh. Beisenbaeva' },
+      { label: 'Agreed by', value: 'General Director of AZ GROUP LLC, A. Zapir' },
+      { label: 'Date', value: '9 September 2026' },
+    ],
+    pdfCta: 'Download the original (PDF)',
+    pdfNote: 'Signed and stamped scan, in Kazakh and Russian · 2.7 MB',
+    tocTitle: 'Contents',
+    rights: '© ITECX. Astana Daryny Center and AZ GROUP LLC.',
+    sections: [
+      {
+        id: 'polozhenie-s1',
+        title: 'General provisions',
+        blocks: [
+          '1.1. These Regulations set out the purpose, objectives and the procedure for organising and holding the International Scientific Congress “ITECX – Fibonacci International Congress on Engineering, Technology and Mathematics” (the Congress).',
+          '1.2. The Congress is an international scientific and educational event aimed at developing the research activity of learners in engineering, technology and mathematics.',
+          '1.3. The Congress is organised by the Astana Daryny Center for Identifying and Supporting Gifted Children and Talented Youth and the international education company AZ GROUP LLC.',
+          '1.4. The Congress is held for participants from educational organisations of the Republic of Kazakhstan.',
+          '1.5. The Congress is held in person or in a hybrid format (using distance learning technologies where necessary).',
+          '1.6. Working languages of the Congress: Kazakh, English and Russian.',
+        ],
+      },
+      {
+        id: 'polozhenie-s2',
+        title: 'Purpose and objectives',
+        blocks: [
+          '2.1. Purpose: to create conditions for developing the research potential of school pupils, college and university students, school and college teachers and university faculty, and to stimulate their interest in scientific and innovative work in STEAM fields.',
+          '2.2. Objectives:',
+          [
+            'to identify and support gifted young people in science and technology;',
+            'to develop skills in scientific research, analysis and academic writing;',
+            'to build learners’ skills in public speaking and presenting research results;',
+            'to promote engineering and technology fields;',
+            'to develop international cooperation and academic exchange;',
+            'to help integrate educational initiatives into the international scientific community.',
+          ],
+        ],
+      },
+      {
+        id: 'polozhenie-s3',
+        title: 'Participants',
+        blocks: [
+          '3.1. The following may take part in the Congress:',
+          [
+            'pupils of grades 3–11(12) of secondary education organisations;',
+            'students of technical and vocational education organisations (colleges);',
+            'university students;',
+            'school and college teachers;',
+            'university faculty, including Doctors of Science and PhD holders.',
+          ],
+          '3.2. Participation is individual or in a team of no more than 5 (five) people.',
+          '3.3. Each team is accompanied by a research supervisor.',
+          '3.4. The total number of projects for the 2026–2027 academic year is limited to no more than 40 (forty).',
+        ],
+      },
+      {
+        id: 'polozhenie-s4',
+        title: 'Fields of the Congress',
+        blocks: [
+          'The Congress is held in the following fields:',
+          [
+            'engineering and technology;',
+            'information technology;',
+            'mathematics and applied mathematics;',
+            'robotics;',
+            'artificial intelligence;',
+            'environmental and sustainable technologies;',
+            'innovation in education.',
+          ],
+        ],
+      },
+      {
+        id: 'polozhenie-s5',
+        title: 'Participation formats',
+        blocks: [
+          '5. Projects may be presented at the Congress in the following formats:',
+          [
+            '5.1. Oral presentation: a talk of up to 10 minutes.',
+            '5.2. Poster defence: presenting the project as a poster with visual and text materials.',
+            '5.3. Scientific paper (Abstract): a short scientific work covering the research aim, methodology, results and conclusions.',
+          ],
+        ],
+      },
+      {
+        id: 'polozhenie-s6',
+        title: 'Procedure',
+        blocks: [
+          '6.1. The Congress is held on the dates stated in the organisers’ information letter.',
+          '6.2. To take part, each participant or team must complete online registration within the set deadline.',
+          '6.3. Participants register through a dedicated online form. Registration link: https://forms.gle/VxPersagmTDMprSz7',
+          '6.4. When registering, participants must provide all the information and materials required by these Regulations, complete and accurate.',
+          '6.5. The participant and/or team members are responsible for the accuracy of the information given in the registration form.',
+          '6.6. Participants who have not registered are not admitted to the Congress.',
+          '6.7. Participants present their projects in the field they have chosen.',
+          '6.8. Projects are evaluated by an expert jury.',
+        ],
+      },
+      {
+        id: 'polozhenie-s7',
+        title: 'Evaluation criteria',
+        blocks: [
+          '7.1. Jury members evaluate the research projects submitted to the Congress in three main areas. Each criterion is scored from 1 to 5 points.',
+          '7.1.1. Research work — up to 25 points:',
+          [
+            'clear statement of the research aim and hypothesis;',
+            'methodology suited to the research topic and clearly described;',
+            'scientific soundness and reliability of the results;',
+            'depth and thoroughness in covering the research topic;',
+            'results consistent with the stated aims and objectives.',
+          ],
+          '7.1.2. Design and visualisation — up to 25 points:',
+          [
+            'well-structured, professional slides and/or poster;',
+            'visual materials that help the audience understand the research topic;',
+            'a logical presentation structure;',
+            'correct spelling, grammar and academic style;',
+            'clear presentation of the practical application of the results.',
+          ],
+          '7.1.3. Presentation and public defence — up to 25 points:',
+          [
+            'confident and persuasive delivery;',
+            'effective use of intonation, pace and body language;',
+            'confident command of the presentation materials and equipment;',
+            'precise, complete and substantive answers to the jury’s questions;',
+            'openness to criticism and recommendations.',
+          ],
+          '7.2. Each individual criterion is scored on a scale from 1 to 5:',
+          [
+            '5 points — the criterion is fully met at a high level;',
+            '4 points — the criterion is met at a good level with minor shortcomings;',
+            '3 points — the criterion is met at a satisfactory level;',
+            '2 points — the criterion is partly met with significant shortcomings;',
+            '1 point — the criterion is met at an insufficient level.',
+          ],
+          '7.3. A participant’s final score is the sum of the points in the three areas.',
+          '7.4. The maximum score is 75 points.',
+          '7.5. The pass mark for the next stage of the Congress and/or for prize places is 40 points.',
+          '7.6. If final scores are tied, the jury gives priority to the results in the “Research work” area.',
+        ],
+      },
+      {
+        id: 'polozhenie-s8',
+        title: 'Jury',
+        blocks: [
+          '8.1. The jury includes members of the scientific community, teachers and STEAM experts.',
+          '8.2. The jury:',
+          [
+            'evaluates the projects;',
+            'reviews the submitted materials;',
+            'asks participants questions (other listeners do not take part in the discussion);',
+            'decides on the prize places;',
+            'records the results in the prescribed form.',
+          ],
+        ],
+      },
+      {
+        id: 'polozhenie-s9',
+        title: 'Results and awards',
+        blocks: [
+          '9.1. Winners and prize-winners are determined at the end of the Congress.',
+          '9.2. Participants receive participation certificates.',
+          '9.3. Winners and prize-winners earn the right to take part in the world final in Rome, Italy, and receive 1st, 2nd and 3rd degree diplomas of the Astana Daryny Center (via jetistik.kz).',
+          '9.4. The terms of participation in the world final, including registration and organisational matters, are set separately by the organisers.',
+        ],
+      },
+      {
+        id: 'polozhenie-s10',
+        title: 'Final provisions',
+        blocks: [
+          '10.1. Taking part in the Congress means accepting these Regulations.',
+          '10.2. The organiser reserves the right to amend and supplement these Regulations.',
+          '10.3. By submitting an application, participants consent to the processing of the personal data requested.',
+          '10.4. Further and up-to-date information about the Congress, including the programme, dates, terms of participation and organisational matters, is published on the official Congress website: https://itecx.kz/',
+        ],
+      },
+    ],
+    seo: {
+      title: 'ITECX Congress Regulations',
+      description:
+        'Official regulations of the ITECX International Scientific Congress: participants, fields, formats, procedure, evaluation criteria and awards.',
+    },
+  },
+
   ui: {
     skipLink: 'Skip to content',
     menuOpen: 'Open menu',
@@ -581,6 +770,7 @@ export const en: Content = {
     applyCta: 'Register',
     privacyLink: 'Privacy Policy',
     offerLink: 'Public Offer',
+    regulationsLink: 'Congress Regulations',
   },
 
   seo: {

@@ -16,18 +16,21 @@
 - Руководство участника (12 шагов, 6 критериев оценки): https://itecx.kz/guide
 - Политика конфиденциальности: https://itecx.kz/privacy
 - Публичная оферта: https://itecx.kz/oferta
+- Положение о конгрессе: https://itecx.kz/polozhenie
 
 ## Қазақша (kk)
 - Басты бет — оқушылар мен студенттердің халықаралық ғылыми конгресі: https://itecx.kz/kk
 - Қатысушы нұсқаулығы: https://itecx.kz/kk/guide
 - Құпиялылық саясаты: https://itecx.kz/kk/privacy
 - Жария ұсыныс (оферта): https://itecx.kz/kk/oferta
+- Конгресс ережесі: https://itecx.kz/kk/polozhenie
 
 ## English (en)
 - Home — international science congress for school and university students: https://itecx.kz/en
 - Participant guide: https://itecx.kz/en/guide
 - Privacy policy: https://itecx.kz/en/privacy
 - Public offer: https://itecx.kz/en/oferta
+- Congress regulations: https://itecx.kz/en/polozhenie
 
 ## Optional
 - Sitemap: https://itecx.kz/sitemap.xml

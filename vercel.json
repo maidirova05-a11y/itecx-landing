@@ -23,6 +23,10 @@
       "destination": "/oferta.:lang.html"
     },
     {
+      "source": "/:lang(kk|en)/polozhenie",
+      "destination": "/polozhenie.:lang.html"
+    },
+    {
       "source": "/:lang(kk|en)/guide",
       "destination": "/guide.:lang.html"
     },
@@ -41,6 +45,10 @@
     {
       "source": "/oferta",
       "destination": "/oferta.html"
+    },
+    {
+      "source": "/polozhenie",
+      "destination": "/polozhenie.html"
     }
   ],
   "headers": [
