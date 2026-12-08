@@ -1,19 +1,25 @@
 # ITECX — First Fibonacci International Congress on Engineering, Technology, and Mathematics
 
 > ITECX (itecx.kz) is an international science congress and research project
-> competition held in Kazakhstan for school students (grades 3–11, track
-> "ITECX college") and for university students, lecturers and professors
-> (track "ITECX academic"). Fields: educational technology, science,
-> mathematics, engineering. Stages: school stage → national congress in
-> Kazakhstan → international final in Italy. Participants prepare a four-part
-> research paper, a 10-minute talk and a poster (5-minute defense); the
-> national stage is held in the native language, the final in English. The
-> best works of the final are considered for publication in the indexed
-> Fibonacci scientific journal. Organizer: AZ GROUP LLC, Astana, Kazakhstan.
+> competition held in Kazakhstan for school students (grades 3–11(12), track
+> "ITECX college") and for college and university students, teachers and
+> faculty (track "ITECX academic"). Participation is individual or in teams of
+> up to 5 with a research supervisor; up to 40 projects in 2026–2027. Fields:
+> engineering and technology, information technology, mathematics and applied
+> mathematics, robotics, artificial intelligence, environmental and
+> sustainable technologies, innovation in education. Stages: school stage →
+> national congress in Kazakhstan → world final in Rome, Italy. Participants
+> prepare a research paper (abstract), a talk of up to 10 minutes and a
+> poster. The jury scores three areas of 25 points each (75 max, pass mark
+> 40). Working languages: Kazakh, Russian, English. Winners receive Astana
+> Daryny Center diplomas and the right to compete in the world final; the
+> best works of the final are considered for publication in the Fibonacci
+> journal. Organizers: Astana Daryny Center and AZ GROUP LLC, Astana,
+> Kazakhstan. Official rules: https://itecx.kz/polozhenie
 
 ## Русский (ru)
 - Главная — международный научный конгресс школьников и студентов: https://itecx.kz/
-- Руководство участника (12 шагов, 6 критериев оценки): https://itecx.kz/guide
+- Руководство участника (12 шагов, 3 блока критериев оценки): https://itecx.kz/guide
 - Политика конфиденциальности: https://itecx.kz/privacy
 - Публичная оферта: https://itecx.kz/oferta
 - Положение о конгрессе: https://itecx.kz/polozhenie
