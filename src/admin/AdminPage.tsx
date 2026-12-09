@@ -164,8 +164,8 @@ function saveBlob(blob: Blob, filename: string) {
   URL.revokeObjectURL(url)
 }
 
-/** Клики по ссылкам на внешнюю форму регистрации по источникам (utm_source /
- * реферер) — заявки идут через Google-форму, и метки иначе теряются. */
+/** Клики по кнопкам регистрации по источникам (utm_source / реферер) — сами
+ * анкеты уходят в админку AZ Group, и метки здесь иначе теряются. */
 function ClicksCard({ summary, onExport, exporting }: { summary: ClickSummary; onExport: () => void; exporting: boolean }) {
   return (
     <section

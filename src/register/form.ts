@@ -49,7 +49,12 @@ export interface FormValues {
   supervisor: string
   language: string
   comment: string
+  /** Ознакомлен с положением и офертой, принимает их условия. */
   consent: boolean
+  /** Ознакомлен с политикой конфиденциальности, согласие на сбор и обработку ПД (Закон РК № 94-V). */
+  privacy: boolean
+  /** Для college (несовершеннолетние): анкету заполняет законный представитель или с его согласия. */
+  guardian: boolean
   /** Ловушка для ботов: поле скрыто от людей. */
   website: string
 }
@@ -71,6 +76,8 @@ export const EMPTY: FormValues = {
   language: '',
   comment: '',
   consent: false,
+  privacy: false,
+  guardian: false,
   website: '',
 }
 
@@ -92,6 +99,8 @@ export function validate(v: FormValues): Errors {
   if (!e.phone && !PHONE_RE.test(v.phone.trim())) e.phone = 'phone'
   if (v.email.trim() && !EMAIL_RE.test(v.email.trim())) e.email = 'email'
   if (!v.consent) e.consent = 'required'
+  if (!v.privacy) e.privacy = 'required'
+  if (v.track === 'college' && !v.guardian) e.guardian = 'required'
   return e
 }
 
@@ -99,18 +108,57 @@ function answers(v: FormValues) {
   const college = v.track === 'college'
   const level = college ? GRADES[Number(v.level)] : STATUSES[Number(v.level)]
   const list = [
-    { key: 'participant', label: 'Участник', value: college ? 'Школьник (ITECX college)' : 'Студент / педагог (ITECX academic)' },
-    { key: college ? 'grade' : 'status', label: college ? 'Класс' : 'Статус', value: level ?? '' },
-    { key: 'organization', label: 'Организация образования', value: v.organization },
+    {
+      key: 'participant',
+      label: 'Участник',
+      value: college ? 'Школьник (ITECX college)' : 'Студент / педагог (ITECX academic)',
+    },
+    {
+      key: college ? 'grade' : 'status',
+      label: college ? 'Класс' : 'Статус',
+      value: level ?? '',
+    },
+    {
+      key: 'organization',
+      label: 'Организация образования',
+      value: v.organization,
+    },
     { key: 'city', label: 'Город / населённый пункт', value: v.city },
-    { key: 'direction', label: 'Направление', value: DIRECTIONS[Number(v.direction)] ?? '' },
-    { key: 'format', label: 'Формат представления', value: FORMATS[Number(v.format)] ?? '' },
+    {
+      key: 'direction',
+      label: 'Направление',
+      value: DIRECTIONS[Number(v.direction)] ?? '',
+    },
+    {
+      key: 'format',
+      label: 'Формат представления',
+      value: FORMATS[Number(v.format)] ?? '',
+    },
     { key: 'project_title', label: 'Тема проекта', value: v.topic },
     { key: 'team_size', label: 'Участников в команде', value: v.teamSize },
-    { key: 'team_members', label: 'Остальные участники команды', value: isTeam(v) ? v.team : '' },
+    {
+      key: 'team_members',
+      label: 'Остальные участники команды',
+      value: isTeam(v) ? v.team : '',
+    },
     { key: 'supervisor', label: 'Научный руководитель', value: v.supervisor },
-    { key: 'language', label: 'Язык выступления', value: LANGUAGES[Number(v.language)] ?? '' },
+    {
+      key: 'language',
+      label: 'Язык выступления',
+      value: LANGUAGES[Number(v.language)] ?? '',
+    },
     { key: 'comment', label: 'Комментарий', value: v.comment },
+    {
+      key: 'consents',
+      label: 'Согласия',
+      value: [
+        'С Положением о конгрессе и Публичной офертой ознакомлен(а), условия принимает',
+        'С Политикой конфиденциальности ознакомлен(а), дал(а) согласие на сбор и обработку персональных данных (Закон РК от 21.05.2013 № 94-V)',
+        college ? 'Анкету заполняет законный представитель несовершеннолетнего участника или с его согласия' : '',
+      ]
+        .filter(Boolean)
+        .join('; '),
+    },
   ]
   return list.map((a) => ({ ...a, value: a.value.trim().slice(0, 1000) })).filter((a) => a.value !== '')
 }
@@ -154,13 +202,20 @@ export async function submit(v: FormValues, lang: string, attribution: Attributi
   } catch {
     return { ok: false, kind: 'network' }
   }
-  const data = (await res.json().catch(() => null)) as
-    | { id?: number; error?: { code?: string; fields?: Record<string, string> } }
-    | null
+  const data = (await res.json().catch(() => null)) as {
+    id?: number
+    error?: { code?: string; fields?: Record<string, string> }
+  } | null
   if (res.status === 201 && typeof data?.id === 'number') return { ok: true, id: data.id }
   if (res.status === 429) return { ok: false, kind: 'rate' }
   if (res.status === 422 && data?.error?.fields) {
-    const map: Record<string, FieldKey> = { participantName: 'name', phone: 'phone', email: 'email', track: 'track', consent: 'consent' }
+    const map: Record<string, FieldKey> = {
+      participantName: 'name',
+      phone: 'phone',
+      email: 'email',
+      track: 'track',
+      consent: 'privacy',
+    }
     const fields: Errors = {}
     for (const key of Object.keys(data.error.fields)) {
       const f = map[key]

@@ -102,7 +102,7 @@ export interface ClickSummary {
   sources: { source: string; clicks: number }[]
 }
 
-/** Переходы к регистрации (клики по ссылке на Google-форму) по источникам. */
+/** Переходы к регистрации (клики по кнопкам, ведущим на анкету /register) по источникам. */
 export async function fetchClickSummary(token: string, days = 30): Promise<ClickSummary> {
   const res = await fetch(`/api/registration-clicks/summary?days=${days}`, {
     headers: { Authorization: `Bearer ${token}` },

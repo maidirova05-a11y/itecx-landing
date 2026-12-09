@@ -50,6 +50,14 @@ function Field({
   )
 }
 
+function DocLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-text">
+      {children}
+    </a>
+  )
+}
+
 export function RegisterPage() {
   const { lang, content } = useLanguage()
   const { register: t, privacy, ui } = content
@@ -115,6 +123,29 @@ export function RegisterPage() {
         </option>
       ))}
     </select>
+  )
+
+  // Обычная функция, а не компонент: иначе чекбокс пересоздавался бы при каждом вводе и терял фокус.
+  const check = ({ k, error, children }: { k: 'consent' | 'privacy' | 'guardian'; error: string; children: ReactNode }) => (
+    <div>
+      <label className="flex cursor-pointer gap-3 text-[13.5px] leading-relaxed text-text-muted">
+        <input
+          id={id(k)}
+          type="checkbox"
+          className="mt-1 h-4 w-4 shrink-0 accent-[var(--color-accent)]"
+          checked={values[k]}
+          aria-invalid={errors[k] ? true : undefined}
+          aria-describedby={errors[k] ? `${id(k)}-error` : undefined}
+          onChange={(e) => set(k, e.target.checked)}
+        />
+        <span>{children}</span>
+      </label>
+      {errors[k] && (
+        <p id={`${id(k)}-error`} role="alert" className="mt-1.5 pl-7 text-[12.5px]" style={{ color: 'var(--color-accent-soft)' }}>
+          {error}
+        </p>
+      )}
+    </div>
   )
 
   return (
@@ -185,6 +216,7 @@ export function RegisterPage() {
                             onChange={() => {
                               set('track', tr)
                               set('level', '')
+                              set('guardian', false)
                             }}
                           />
                           <span>
@@ -280,38 +312,33 @@ export function RegisterPage() {
                     </Field>
                   </div>
 
-                  <div>
-                    <label className="flex cursor-pointer gap-3 text-[13.5px] leading-relaxed text-text-muted">
-                      <input
-                        id={id('consent')}
-                        type="checkbox"
-                        className="mt-1 h-4 w-4 shrink-0 accent-[var(--color-accent)]"
-                        checked={values.consent}
-                        aria-invalid={errors.consent ? true : undefined}
-                        onChange={(e) => set('consent', e.target.checked)}
-                      />
-                      <span>
-                        {t.consent.before}
-                        <a href={pathFor('polozhenie', lang)} target="_blank" className="underline underline-offset-2 hover:text-text">
-                          {t.consent.polozhenie}
-                        </a>
-                        {t.consent.middle}
-                        <a href={pathFor('oferta', lang)} target="_blank" className="underline underline-offset-2 hover:text-text">
-                          {t.consent.oferta}
-                        </a>
-                        {t.consent.and}
-                        <a href={pathFor('privacy', lang)} target="_blank" className="underline underline-offset-2 hover:text-text">
-                          {t.consent.privacy}
-                        </a>
-                        {t.consent.after}
-                      </span>
-                    </label>
-                    {errors.consent && (
-                      <p role="alert" className="mt-1.5 text-[12.5px]" style={{ color: 'var(--color-accent-soft)' }}>
-                        {t.errors.consent}
-                      </p>
-                    )}
-                    <p className="mt-4 text-[12.5px] leading-relaxed text-text-faint">{t.minorNote}</p>
+                  <div className="space-y-4">
+                    {check({
+                      k: 'consent',
+                      error: t.errors.consent,
+                      children: (
+                        <>
+                          {t.consentOffer.before}
+                          <DocLink href={pathFor('polozhenie', lang)}>{t.consentOffer.polozhenie}</DocLink>
+                          {t.consentOffer.middle}
+                          <DocLink href={pathFor('oferta', lang)}>{t.consentOffer.oferta}</DocLink>
+                          {t.consentOffer.after}
+                        </>
+                      ),
+                    })}
+                    {check({
+                      k: 'privacy',
+                      error: t.errors.privacy,
+                      children: (
+                        <>
+                          {t.consentPrivacy.before}
+                          <DocLink href={pathFor('privacy', lang)}>{t.consentPrivacy.privacy}</DocLink>
+                          {t.consentPrivacy.after}
+                        </>
+                      ),
+                    })}
+                    {college && check({ k: 'guardian', error: t.errors.guardian, children: t.consentGuardian })}
+                    <p className="text-[12.5px] leading-relaxed text-text-faint">{t.minorNote}</p>
                   </div>
 
                   {problem && (

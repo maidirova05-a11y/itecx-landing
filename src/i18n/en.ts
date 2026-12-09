@@ -302,6 +302,7 @@ export const en: Content = {
           'itecx.kz is the official website of the ITECX congress (First Fibonacci International Congress on Engineering, Technology, and Mathematics) in Kazakhstan. Here we present the congress and accept applications to take part.',
           'We process personal data in line with the Law of the Republic of Kazakhstan “On Personal Data and Its Protection”. By submitting the application form you consent to the processing of the data it contains on the terms of this document.',
           'If you disagree with anything below, simply do not submit the form — you can read about the congress without it.',
+          'The owner and operator of the database containing participants’ personal data is AZ GROUP LLC (BIN 241140003039; 27 Askar Tokpanov St., Ak-Bulak-3, Astana, Republic of Kazakhstan). Personal data is collected and processed only with the consent of the data subject or their legal representative, given by a separate checkbox in the participant form.',
         ],
         items: [],
       },
@@ -353,7 +354,7 @@ export const en: Content = {
         items: [
           'services the website cannot run without (see “External services”) — only to the extent their work requires',
           'jury members and stage coordinators — only the part concerning your project',
-          'the organizers of the international final in Italy — for participants who passed the national stage, and only the data needed for registration at the final and publication in the Fibonacci scientific journal',
+          'the organizers of the international final in Italy — for participants who passed the national stage, and only the data needed for registration at the final and publication in the Fibonacci scientific journal; this cross-border transfer is made on the basis of your consent and in the manner set out in Article 16 of the Law “On Personal Data and Their Protection”',
           'state authorities — where the law of the Republic of Kazakhstan requires it',
         ],
       },
@@ -388,6 +389,7 @@ export const en: Content = {
         paragraphs: [
           'Applications are kept for the duration of the current congress cycle and a reasonable period afterwards — for record-keeping and for inviting participants to the next season.',
           'As soon as the data is no longer needed, or you ask us to remove it, we delete the record from the database and from the CRM.',
+          'The database holding participant forms is located in the Republic of Kazakhstan.',
         ],
         items: [],
       },
@@ -424,13 +426,14 @@ export const en: Content = {
           'correct an inaccuracy',
           'delete your application',
           'withdraw your consent to processing',
+          'appeal the operator’s actions to the authorized personal data protection body or to a court',
         ],
       },
       {
         id: 'requests',
         title: 'How to send a request',
         paragraphs: [
-          'An email to the address in the “Contacts” section is enough — sent from the address you used in the application. We reply within a reasonable time, usually a few working days.',
+          'An email to the address in the “Contacts” section is enough. If you gave no email in the form, include the participant’s full name and the phone number from the form so we can find the application. We reply within the time limits set by the legislation of the Republic of Kazakhstan.',
           'Withdrawing consent means we stop processing the data — taking part in the congress through the website will no longer be possible.',
         ],
         items: [],
@@ -682,7 +685,7 @@ export const en: Content = {
         blocks: [
           '6.1. The Congress is held on the dates stated in the organisers’ information letter.',
           '6.2. To take part, each participant or team must complete online registration within the set deadline.',
-          '6.3. Participants register through a dedicated online form. Registration link: https://forms.gle/VxPersagmTDMprSz7',
+          '6.3. Participants register through a dedicated online form. Registration link: https://itecx.kz/en/register',
           '6.4. When registering, participants must provide all the information and materials required by these Regulations, complete and accurate.',
           '6.5. The participant and/or team members are responsible for the accuracy of the information given in the registration form.',
           '6.6. Participants who have not registered are not admitted to the Congress.',
@@ -815,24 +818,32 @@ export const en: Content = {
       supervisorHint: 'Full name and position. Required for teams.',
       comment: 'Comment',
     },
-    consent: {
+    consentOffer: {
       before: 'I have read the ',
       polozhenie: 'Congress Regulations',
       middle: ' and the ',
       oferta: 'Public Offer',
-      and: ' and agree to the processing of my personal data under the ',
-      privacy: 'Privacy Policy',
-      after: '.',
+      after: ' and accept their terms.',
     },
+    consentPrivacy: {
+      before: 'I have read the ',
+      privacy: 'Privacy Policy',
+      after:
+        ' and consent to AZ GROUP LLC collecting and processing the personal data given in this form under the Law of the Republic of Kazakhstan No. 94-V of 21 May 2013 “On Personal Data and Their Protection”.',
+    },
+    consentGuardian:
+      'I am the parent (legal representative) of the underage participant, or I am filling in this form with the consent of their legal representative.',
     minorNote:
-      'If the participant is under 18, the form is filled in by a parent, legal guardian or the research supervisor with their consent.',
+      'You can withdraw your consent at any time — see the Privacy Policy for how. The data is stored on servers in the Republic of Kazakhstan.',
     submit: 'Submit the form',
     sending: 'Sending…',
     errors: {
       required: 'Please fill in this field',
       phone: 'Enter the full phone number, e.g. +7 701 123 45 67',
       email: 'Check the email address',
-      consent: 'We cannot accept the form without your consent',
+      consent: 'Please confirm you have read the regulations and the offer',
+      privacy: 'We cannot accept the form without consent to personal data processing',
+      guardian: 'An underage participant needs the consent of a legal representative',
       rate: 'Too many attempts in a row. Wait a minute and try again.',
       network: 'The form could not be sent: no connection to the server. Check your internet and try again.',
       server: 'Something went wrong on our side. Try again in a couple of minutes or message us on WhatsApp.',
