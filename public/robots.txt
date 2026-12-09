@@ -17,6 +17,8 @@ Disallow: /oferta.kk.html
 Disallow: /oferta.en.html
 Disallow: /polozhenie.kk.html
 Disallow: /polozhenie.en.html
+Disallow: /register.kk.html
+Disallow: /register.en.html
 Disallow: /admin.html
 
 Sitemap: https://itecx.kz/sitemap.xml

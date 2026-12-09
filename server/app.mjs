@@ -512,7 +512,7 @@ const CSP = [
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
   "img-src 'self' data: https://mc.yandex.ru https://mc.yandex.kz https://mc.yandex.com https://*.google-analytics.com https://www.googletagmanager.com",
-  "connect-src 'self' https://mc.yandex.ru https://mc.yandex.kz https://mc.yandex.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
+  "connect-src 'self' https://www.azgroup.kz https://mc.yandex.ru https://mc.yandex.kz https://mc.yandex.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
   "frame-src blob: https://mc.yandex.ru",
   "child-src blob: https://mc.yandex.ru",
   "object-src 'none'",

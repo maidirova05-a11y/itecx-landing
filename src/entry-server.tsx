@@ -6,6 +6,7 @@ import { GuidePage } from './guide/GuidePage.tsx'
 import { PrivacyPage } from './privacy/PrivacyPage.tsx'
 import { OfertaPage } from './oferta/OfertaPage.tsx'
 import { PolozheniePage } from './polozhenie/PolozheniePage.tsx'
+import { RegisterPage } from './register/RegisterPage.tsx'
 import { ru } from './i18n/ru'
 import { en } from './i18n/en'
 import { kk } from './i18n/kk'
@@ -21,6 +22,7 @@ const PAGES: Record<Page, ComponentType> = {
   privacy: PrivacyPage,
   oferta: OfertaPage,
   polozhenie: PolozheniePage,
+  register: RegisterPage,
 }
 
 /** Отдаёт разметку страницы на нужном языке. Вызывается при сборке из
@@ -52,9 +54,10 @@ const OG_IMAGE = `${SITE_URL}/og-image.png`
 const LAST_MODIFIED: Record<Page, string> = {
   home: '2026-10-24',
   guide: '2026-10-12',
-  privacy: '2026-10-25',
+  privacy: '2026-12-09',
   oferta: '2026-10-12',
   polozhenie: '2026-12-08',
+  register: '2026-12-09',
 }
 
 const dictionaries: Record<Lang, Content> = { ru, kk, en }
@@ -65,6 +68,7 @@ const PAGE_PATH: Record<Page, string> = {
   privacy: '/privacy',
   oferta: '/oferta',
   polozhenie: '/polozhenie',
+  register: '/register',
 }
 
 /** Канонический адрес: / · /kk · /en/privacy. Должен совпадать с pathFor()
@@ -175,7 +179,7 @@ function pageGraph(page: Page, lang: Lang) {
           {
             '@type': 'ListItem',
             position: 2,
-            name: { guide: c.guide.kicker, oferta: c.oferta.title, polozhenie: c.polozhenie.title, privacy: c.privacy.title }[page],
+            name: { guide: c.guide.kicker, oferta: c.oferta.title, polozhenie: c.polozhenie.title, privacy: c.privacy.title, register: c.register.title }[page],
             item: url,
           },
         ],
@@ -231,7 +235,7 @@ export interface PrerenderTarget {
   lastmod: string
 }
 
-export const targets: PrerenderTarget[] = (['home', 'guide', 'privacy', 'oferta', 'polozhenie'] as Page[]).flatMap((page) =>
+export const targets: PrerenderTarget[] = (['home', 'guide', 'privacy', 'oferta', 'polozhenie', 'register'] as Page[]).flatMap((page) =>
   LANGS.map((lang) => {
     const c = dictionaries[lang]
     const seo = seoFor(page, lang)
@@ -273,8 +277,8 @@ export const targets: PrerenderTarget[] = (['home', 'guide', 'privacy', 'oferta'
  * сами HTML-файлы, — разъехаться им негде.
  */
 export function buildSitemap(): string {
-  const priority = (t: PrerenderTarget) => ({ home: '1.0', guide: '0.7', privacy: '0.3', oferta: '0.3', polozhenie: '0.6' })[t.page]
-  const changefreq = (t: PrerenderTarget) => ({ home: 'weekly', guide: 'monthly', privacy: 'yearly', oferta: 'yearly', polozhenie: 'yearly' })[t.page]
+  const priority = (t: PrerenderTarget) => ({ home: '1.0', guide: '0.7', privacy: '0.3', oferta: '0.3', polozhenie: '0.6', register: '0.8' })[t.page]
+  const changefreq = (t: PrerenderTarget) => ({ home: 'weekly', guide: 'monthly', privacy: 'yearly', oferta: 'yearly', polozhenie: 'yearly', register: 'monthly' })[t.page]
 
   const urls = targets
     .map((t) => {
