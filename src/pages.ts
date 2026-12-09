@@ -11,4 +11,5 @@ export const PAGE_LOADERS: Record<Page, () => Promise<ComponentType>> = {
   privacy: () => import('./privacy/PrivacyPage').then((m) => m.PrivacyPage),
   oferta: () => import('./oferta/OfertaPage').then((m) => m.OfertaPage),
   polozhenie: () => import('./polozhenie/PolozheniePage').then((m) => m.PolozheniePage),
+  register: () => import('./register/RegisterPage').then((m) => m.RegisterPage),
 }

@@ -44,6 +44,9 @@ const PAGES = [
   ['/polozhenie',     'polozhenie.html',     { indexable: true, lang: 'ru' }],
   ['/kk/polozhenie',  'polozhenie.kk.html',  { indexable: true, lang: 'kk' }],
   ['/en/polozhenie',  'polozhenie.en.html',  { indexable: true, lang: 'en' }],
+  ['/register',       'register.html',       { indexable: true, lang: 'ru' }],
+  ['/kk/register',    'register.kk.html',    { indexable: true, lang: 'kk' }],
+  ['/en/register',    'register.en.html',    { indexable: true, lang: 'en' }],
 ];
 /* ─────────────────────────────────────────────────────────────────────────
  * Общая часть проверки. Ниже, под ── НАСТРОЙКИ ──, лежит всё, что отличает

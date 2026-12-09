@@ -130,9 +130,9 @@ const SITE_URL = 'https://itecx.kz'
 
 /** Страницы сайта: лендинг, руководство участника (/guide), политика
  * конфиденциальности (/privacy), публичная оферта (/oferta) и положение о
- * конгрессе (/polozhenie).
+ * конгрессе (/polozhenie), анкета участника (/register).
  * Роутера в проекте нет — страница выбирается по pathname в main.tsx. */
-export type Page = 'home' | 'guide' | 'privacy' | 'oferta' | 'polozhenie'
+export type Page = 'home' | 'guide' | 'privacy' | 'oferta' | 'polozhenie' | 'register'
 
 const PAGE_PATH: Record<Page, string> = {
   home: '',
@@ -140,6 +140,7 @@ const PAGE_PATH: Record<Page, string> = {
   privacy: '/privacy',
   oferta: '/oferta',
   polozhenie: '/polozhenie',
+  register: '/register',
 }
 
 /**
@@ -161,6 +162,7 @@ export function seoForPage(c: Content, page: Page) {
   if (page === 'guide') return { ...c.seo, ...c.guide.seo }
   if (page === 'oferta') return { ...c.seo, ...c.oferta.seo }
   if (page === 'polozhenie') return { ...c.seo, ...c.polozhenie.seo }
+  if (page === 'register') return { ...c.seo, ...c.register.seo }
   return c.seo
 }
 

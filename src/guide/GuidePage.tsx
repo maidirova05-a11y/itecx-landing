@@ -14,7 +14,6 @@ import { SectionHeader } from '../components/common/SectionHeader'
 import { SectionKicker } from '../components/common/SectionKicker'
 import { PhotoCard } from '../components/common/PhotoCard'
 import { pathFor, useLanguage } from '../i18n'
-import { REGISTRATION_URL } from '../lib/registration'
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
@@ -27,12 +26,11 @@ const phaseTone = (i: number, total: number) =>
 const PHASE_PHOTOS = ['/images/mission.jpg', '/images/prepare.jpg', '/images/stages.jpg']
 
 function RegisterButton({ label, className = '' }: { label: string; className?: string }) {
+  const { lang } = useLanguage()
   return (
     <a
-      href={REGISTRATION_URL}
+      href={pathFor('register', lang)}
       data-reg-location="guide-cta"
-      target="_blank"
-      rel="noopener noreferrer"
       className={`press rounded-full px-7 py-3.5 text-[14px] font-medium text-white ${className}`}
       style={{ background: 'var(--color-accent)' }}
     >
@@ -58,10 +56,8 @@ export function GuidePage() {
 
       <SubpageHeader>
         <a
-          href={REGISTRATION_URL}
+          href={pathFor('register', lang)}
           data-reg-location="guide-header"
-          target="_blank"
-          rel="noopener noreferrer"
           className="press hidden whitespace-nowrap rounded-full px-4 py-2.5 text-[13px] font-medium text-white lg:inline-flex"
           style={{ background: 'var(--color-accent)' }}
         >

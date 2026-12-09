@@ -26,6 +26,8 @@ const isGuide = currentPath === '/guide' || /^\/guide\.(ru|kk|en)\.html$/.test(c
 const isOferta = currentPath === '/oferta' || /^\/oferta\.(ru|kk|en)\.html$/.test(currentPath)
 // Положение о конгрессе — так же, запечённые dist/polozhenie.html, polozhenie.kk.html…
 const isPolozhenie = currentPath === '/polozhenie' || /^\/polozhenie\.(ru|kk|en)\.html$/.test(currentPath)
+// Анкета участника — так же, запечённые dist/register.html, register.kk.html…
+const isRegister = currentPath === '/register' || /^\/register\.(ru|kk|en)\.html$/.test(currentPath)
 const page = isPrivacy
   ? 'privacy'
   : isGuide
@@ -34,7 +36,9 @@ const page = isPrivacy
       ? 'oferta'
       : isPolozhenie
         ? 'polozhenie'
-        : 'home'
+        : isRegister
+          ? 'register'
+          : 'home'
 
 // Панель организатора не должна попадать в поисковую выдачу: перекрываем
 // глобальный robots-тег на noindex именно для /admin (в robots.txt она тоже
@@ -50,7 +54,7 @@ if (isAdmin) {
 // как i18n перепишет адрес; в панели организатора они не нужны.
 if (!isAdmin) {
   captureAttribution()
-  // Клики по ссылкам на внешнюю форму регистрации → /api/registration-click.
+  // Клики по кнопкам регистрации (ведут на /register) → /api/registration-click.
   trackRegistrationClicks()
 }
 

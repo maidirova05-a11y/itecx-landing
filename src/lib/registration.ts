@@ -1,5 +1,3 @@
-export const REGISTRATION_URL = 'https://forms.gle/VxPersagmTDMprSz7'
-
 /**
  * Маркетинговая атрибуция визита.
  *
@@ -86,12 +84,15 @@ export function getAttribution(): Attribution {
 }
 
 /**
- * Переходы к регистрации. Заявка заполняется во внешней Google-форме, куда
- * наши метки не доходят, поэтому при клике по любой ссылке на REGISTRATION_URL
- * отправляем на свой сервер лёгкий beacon: язык страницы, место кнопки
- * (data-reg-location) и метки атрибуции. Без имён и контактов; переход по
- * ссылке не задерживается — sendBeacon уходит в фоне даже при уходе со страницы.
+ * Переходы к регистрации. При клике по любой ссылке на анкету (/register,
+ * /kk/register, /en/register) отправляем на свой сервер лёгкий beacon: язык
+ * страницы, место кнопки (data-reg-location) и метки атрибуции. Без имён и
+ * контактов; переход не задерживается — sendBeacon уходит в фоне. Сама анкета
+ * уходит в админку AZ Group (register/form.ts), а этот счётчик показывает,
+ * сколько человек дошло до неё и откуда.
  */
+const REGISTER_PATH_RE = /^\/(?:(?:kk|en)\/)?register\/?$/
+
 function sendRegistrationClick(link: HTMLAnchorElement): void {
   const lang = document.documentElement.lang.slice(0, 2)
   const linkLocation = link.dataset.regLocation ?? link.closest('section[id]')?.id ?? 'other'
@@ -117,7 +118,7 @@ export function trackRegistrationClicks(): void {
     if (e.type === 'auxclick' && e.button !== 1) return
     const target = e.target instanceof Element ? e.target : null
     const link = target?.closest<HTMLAnchorElement>('a[href]')
-    if (link && link.href === REGISTRATION_URL) sendRegistrationClick(link)
+    if (link && link.origin === location.origin && REGISTER_PATH_RE.test(link.pathname)) sendRegistrationClick(link)
   }
   document.addEventListener('click', handler, { capture: true })
   document.addEventListener('auxclick', handler, { capture: true })

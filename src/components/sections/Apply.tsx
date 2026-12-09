@@ -2,12 +2,12 @@ import { Container } from '../layout/Container'
 import { Reveal } from '../common/Reveal'
 import { SectionHeader } from '../common/SectionHeader'
 import { pathFor, useLanguage } from '../../i18n'
-import { REGISTRATION_URL } from '../../lib/registration'
 
 /** Closing call to action: the hero's planet horizon and red X return as a bookend. */
 export function Apply() {
   const { lang, content } = useLanguage()
   const { apply } = content
+  const registerHref = pathFor('register', lang)
 
   return (
     <section id="apply" className="relative overflow-hidden pb-40 pt-24 md:pb-56 md:pt-32">
@@ -28,10 +28,8 @@ export function Apply() {
         <Reveal delayMs={200}>
           <div className="mt-10 flex flex-col items-center gap-5 text-center">
             <a
-              href={REGISTRATION_URL}
+              href={registerHref}
               data-reg-location="apply"
-              target="_blank"
-              rel="noopener noreferrer"
               className="press w-full rounded-full px-9 py-4 text-[15px] font-medium text-white sm:w-auto"
               style={{ background: 'var(--color-accent)' }}
             >
