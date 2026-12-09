@@ -11,6 +11,7 @@ export const ru = {
     { label: 'Этапы', href: '#stages' },
     { label: 'Италия', href: '#italy' },
     { label: 'Руководство', href: '/guide' },
+    { label: 'Положение', href: '/polozhenie' },
     { label: 'Вопросы', href: '#faq' },
   ],
 

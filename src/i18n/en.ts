@@ -8,6 +8,7 @@ export const en: Content = {
     { label: 'Stages', href: '#stages' },
     { label: 'Italy', href: '#italy' },
     { label: 'Guide', href: '/en/guide' },
+    { label: 'Regulations', href: '/en/polozhenie' },
     { label: 'FAQ', href: '#faq' },
   ],
 
