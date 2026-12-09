@@ -21,9 +21,6 @@ export function Footer() {
             </a>
           ))}
           {/* Отдельная страница, а не якорь — отсюда единственный вход в неё для посетителя. */}
-          <a href={pathFor('polozhenie', lang)} className="press text-[13px] text-text-muted hover:text-text">
-            {ui.regulationsLink}
-          </a>
           <a href={pathFor('privacy', lang)} className="press text-[13px] text-text-faint hover:text-text">
             {ui.privacyLink}
           </a>

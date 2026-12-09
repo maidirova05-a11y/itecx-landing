@@ -8,6 +8,7 @@ export const kk: Content = {
     { label: 'Кезеңдер', href: '#stages' },
     { label: 'Италия', href: '#italy' },
     { label: 'Нұсқаулық', href: '/kk/guide' },
+    { label: 'Ереже', href: '/kk/polozhenie' },
     { label: 'Сұрақтар', href: '#faq' },
   ],
 
