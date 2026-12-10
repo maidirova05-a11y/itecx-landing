@@ -16,7 +16,7 @@ export interface ApplicationRow {
   track: string
   organization: string | null
   message: string | null
-  /** ID сделки в Bitrix24, если синхронизация прошла успешно (иначе null). */
+  /** Исторический ID сделки в CRM; новые заявки никуда не пересылаются. */
   bitrix_deal_id: string | null
   /** Маркетинговая атрибуция визита (см. lib/registration.ts); null, если меток не было. */
   utm_source: string | null
@@ -45,7 +45,7 @@ export async function insertApplication(input: ApplicationInput): Promise<void> 
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     // Метки источника (utm, реферер, страница входа) снимаются при первом
-    // визите и уходят вместе с заявкой — сервер пишет их в БД и в Bitrix24.
+    // визите и уходят вместе с заявкой — сервер пишет их в БД.
     body: JSON.stringify({ ...input, ...getAttribution() }),
   })
   if (res.status === 429) throw new RateLimitError('rate limit')

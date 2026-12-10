@@ -6,7 +6,7 @@ Express 5 (`server/app.mjs`), Postgres через `pg`. На Vercel — `api/ind
 - `server/lib/config.mjs` — чтение и проверка env при старте (нет обязательной переменной — процесс не стартует; сообщение содержит имена, не значения).
 - `server/lib/validate.mjs` — чистая валидация входа (без БД и сети); возвращает очищенное значение или код ошибки.
 - `server/lib/logger.mjs` — структурированный лог, одна JSON-строка на событие.
-- `server/app.mjs` — маршруты, лимиты, SQL, Bitrix24. `server/index.mjs` — статика, запуск, graceful shutdown.
+- `server/app.mjs` — маршруты, лимиты, SQL. `server/index.mjs` — статика, запуск, graceful shutdown.
 - Тесты: `npm test` (`test/*.test.mjs`, без реальной БД).
 
 ## Правила
@@ -26,8 +26,6 @@ Express 5 (`server/app.mjs`), Postgres через `pg`. На Vercel — `api/ind
 | `DATABASE_URL` | да | Postgres |
 | `ADMIN_PASSWORD_HASH` | да | `node scripts/hash-admin-password.mjs` (scrypt) |
 | `TOKEN_SECRET` | да | `openssl rand -hex 32` (≥ 32 символов, иначе предупреждение) |
-| `BITRIX_WEBHOOK_URL` | нет | только https; неверный URL отключает интеграцию |
-| `BITRIX_CATEGORY_ID` | нет | целое, по умолчанию 17 |
 | `DB_SSL_NO_VERIFY`, `PORT`, `HOST` | нет | см. DEPLOY.md |
 
 ## Новый эндпоинт: чек-лист

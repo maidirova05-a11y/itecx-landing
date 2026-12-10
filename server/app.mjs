@@ -16,10 +16,6 @@
  *  - все SQL-запросы параметризованы (нет конкатенации строк → нет SQLi);
  *  - ответы /api/* никогда не кешируются (Cache-Control: no-store).
  *
- * Bitrix24: каждая заявка после сохранения в БД best-effort дублируется
- * сделкой в CRM (см. pushToBitrix) — сбой Bitrix не портит ответ пользователю,
- * БД остаётся источником правды. Настраивается через BITRIX_WEBHOOK_URL.
- *
  * Примечание для serverless: блокировка входа, суточный лимит заявок по email
  * и почасовой лимит по IP (HMAC адреса, как у входа) хранятся в БД и
  * переживают холодные старты; in-memory лимитер остаётся первым, дешёвым
@@ -31,7 +27,7 @@
  *
  * Маркетинговая атрибуция: вместе с заявкой принимаются utm-метки, реферер и
  * страница входа — клиент снимает их при первом визите (src/lib/registration.ts)
- * и присылает с формой. Они уходят и в Bitrix24 (поля UTM_*), и в CSV-выгрузку.
+ * и присылает с формой. Они попадают в CSV-выгрузку.
  * Анкета участника (/register) уходит в админку AZ Group, поэтому клики по
  * кнопкам регистрации с теми же метками пишутся отдельно — POST /api/registration-click →
  * таблица registration_clicks (сводка и CSV в панели организатора).
@@ -52,7 +48,7 @@ import {
 } from './lib/validate.mjs'
 
 // waitUntil продлевает жизнь serverless-функции Vercel после отправки ответа —
-// так Bitrix-синхронизация доезжает в фоне, не заставляя посетителя ждать.
+// так фоновая запись доезжает, не заставляя посетителя ждать.
 // Вне Vercel (VPS/локально) пакет может отсутствовать или не работать — там
 // процесс долгоживущий и фоновая задача доедет сама, поэтому мягкий fallback.
 let vercelWaitUntil = null
@@ -69,8 +65,6 @@ const {
   adminPasswordHash: ADMIN_PASSWORD_HASH,
   adminSalt: ADMIN_SALT,
   tokenSecret: TOKEN_SECRET,
-  bitrixWebhookUrl: BITRIX_WEBHOOK_URL,
-  bitrixCategoryId: BITRIX_CATEGORY_ID,
 } = config
 
 // Локальный Postgres — без TLS; управляемый (Neon/Vercel Postgres и т.п.) — с TLS.
@@ -159,93 +153,6 @@ function ensureSchema() {
       log.error('ensureSchema failed (работаем с тем, что есть)', { area: 'db', ...errFields(e) })
     })
   return schemaReady
-}
-
-// ---- интеграция с Bitrix24 --------------------------------------------------
-//
-// Best-effort: заявка уже сохранена в нашей БД до вызова этой функции, поэтому
-// падение/недоступность Bitrix НЕ ломает форму для посетителя — мы просто
-// логируем ошибку и продолжаем. БД остаётся единственным надёжным источником
-// правды; bitrix_deal_id в таблице — просто след успешной синхронизации.
-//
-// Секрет — сам URL вебхука (в нём токен), поэтому он живёт только в env,
-// как и DATABASE_URL, и никогда не попадает в git.
-
-async function bitrixCall(method, payload) {
-  const url = `${BITRIX_WEBHOOK_URL.replace(/\/+$/, '')}/${method}.json`
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-    signal: AbortSignal.timeout(6_000),
-  })
-  const body = await res.json().catch(() => ({}))
-  if (!res.ok || body.error) {
-    throw new Error(body.error_description || body.error || `HTTP ${res.status}`)
-  }
-  return body.result
-}
-
-/** Создаёт контакт + сделку в воронке CATEGORY_ID (по умолчанию 17 — «ITECX»
- * из ссылки заказчика). Возвращает ID созданной сделки или null, если
- * интеграция не настроена / упала (в последнем случае — кидает наверх). */
-async function pushToBitrix({ firstName, lastName, email, phone, track, organization, message, attribution = {} }) {
-  if (!BITRIX_WEBHOOK_URL) return null
-  const { utm_source, utm_medium, utm_campaign, utm_content, utm_term, referrer, landing_path } = attribution
-
-  let contactId
-  try {
-    contactId = await bitrixCall('crm.contact.add', {
-      fields: {
-        NAME: firstName,
-        LAST_NAME: lastName,
-        SOURCE_ID: 'WEB',
-        EMAIL: [{ VALUE: email, VALUE_TYPE: 'WORK' }],
-        ...(phone ? { PHONE: [{ VALUE: phone, VALUE_TYPE: 'WORK' }] } : {}),
-        ...(organization ? { COMMENTS: `Организация: ${organization}` } : {}),
-      },
-    })
-  } catch (e) {
-    log.error('contact.add failed (сделка всё равно будет создана)', { area: 'bitrix', ...errFields(e) })
-  }
-
-  const commentLines = [
-    `Формат участия: ${track}`,
-    `Email: ${email}`,
-    phone && `Телефон: ${phone}`,
-    organization && `Организация: ${organization}`,
-    message && `Комментарий: ${message}`,
-    (utm_source || utm_medium || utm_campaign) &&
-      `Источник: ${[utm_source, utm_medium, utm_campaign].filter(Boolean).join(' / ')}`,
-    utm_content && `Объявление (utm_content): ${utm_content}`,
-    utm_term && `Ключ (utm_term): ${utm_term}`,
-    referrer && `Реферер: ${referrer}`,
-    landing_path && `Страница входа: ${landing_path}`,
-  ].filter(Boolean)
-
-  // UTM_* — штатные поля сделки Bitrix24: по ним CRM сама строит отчёты
-  // по источникам; в COMMENTS те же метки продублированы для глаз менеджера.
-  const utmFields = Object.fromEntries(
-    [
-      ['UTM_SOURCE', utm_source],
-      ['UTM_MEDIUM', utm_medium],
-      ['UTM_CAMPAIGN', utm_campaign],
-      ['UTM_CONTENT', utm_content],
-      ['UTM_TERM', utm_term],
-    ].filter(([, v]) => v)
-  )
-
-  return bitrixCall('crm.deal.add', {
-    fields: {
-      TITLE: `ITECX — ${firstName} ${lastName}`,
-      CATEGORY_ID: Number(BITRIX_CATEGORY_ID),
-      SOURCE_ID: 'WEB',
-      COMMENTS: commentLines.join('\n'),
-      ...utmFields,
-      ...(contactId ? { CONTACT_ID: contactId } : {}),
-    },
-    params: { REGISTER_SONET_EVENT: 'Y' },
-  })
 }
 
 // ---- утилиты ---------------------------------------------------------------
@@ -625,23 +532,10 @@ app.post('/api/applications', async (req, res) => {
   // почасовой лимит по IP не сработает (см. waitUntil ниже).
   const submissionTask = noteSubmission(ipHash).catch((e) => log.error('submission log failed', { area: 'db', ...errFields(e) }))
 
-  // Заявка уже в БД — отвечаем пользователю СРАЗУ, не дожидаясь Bitrix.
-  // Иначе медленный CRM (2 HTTP-вызова × до 6с) держит форму «на отправке»
-  // и на Vercel может упереть функцию в таймаут — посетитель увидел бы
-  // ошибку при фактически сохранённой заявке.
   res.json({ ok: true })
 
-  const bitrixTask = pushToBitrix({ firstName, lastName, email, phone, track, organization, message, attribution })
-    .then((dealId) =>
-      dealId
-        ? pool.query('UPDATE applications SET bitrix_deal_id = $1 WHERE id = $2', [String(dealId), insertedId])
-        : null
-    )
-    .catch((e) => log.error('push failed (заявка сохранена в БД, в CRM не попала)', { area: 'bitrix', ...errFields(e) }))
-
-  // Vercel: не дать платформе заморозить функцию до завершения фоновых задач
-  // (обе уже с .catch, поэтому Promise.all не отклонится).
-  vercelWaitUntil?.(Promise.all([bitrixTask, submissionTask]))
+  // Заявка остаётся только в базе на нашем сервере. Vercel: дать записи журнала доехать.
+  vercelWaitUntil?.(submissionTask)
 })
 
 app.post('/api/admin/login', async (req, res) => {

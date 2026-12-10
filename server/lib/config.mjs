@@ -26,30 +26,12 @@ if (env.TOKEN_SECRET.length < 32) {
   log.warn('TOKEN_SECRET короткий — сгенерируйте `openssl rand -hex 32`', { area: 'security' })
 }
 
-let bitrixWebhookUrl = env.BITRIX_WEBHOOK_URL?.trim() || null
-if (bitrixWebhookUrl) {
-  try {
-    if (new URL(bitrixWebhookUrl).protocol !== 'https:') throw new Error('not https')
-  } catch {
-    // Необязательная интеграция: кривой URL отключает её, но не роняет сайт.
-    log.error('BITRIX_WEBHOOK_URL не https-адрес — интеграция с Bitrix24 отключена', { area: 'config' })
-    bitrixWebhookUrl = null
-  }
-}
-
-const bitrixCategoryId = Number(env.BITRIX_CATEGORY_ID ?? '17')
-if (!Number.isInteger(bitrixCategoryId) || bitrixCategoryId < 0) {
-  throw new Error('BITRIX_CATEGORY_ID должен быть целым неотрицательным числом')
-}
-
 export const config = Object.freeze({
   databaseUrl: env.DATABASE_URL,
   adminPasswordHash: env.ADMIN_PASSWORD_HASH,
   // Соль нужна только для устаревшего формата SHA-256; у scrypt она в самом хэше.
   adminSalt: env.ADMIN_SALT ?? 'itecx-admin-v1',
   tokenSecret: env.TOKEN_SECRET,
-  bitrixWebhookUrl,
-  bitrixCategoryId,
   dbSslVerify: env.DB_SSL_NO_VERIFY !== '1',
   isVercel: Boolean(env.VERCEL),
 })
