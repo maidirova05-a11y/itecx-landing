@@ -187,7 +187,7 @@ export function RegisterPage() {
               <>
                 <p className="mt-5 text-[16.5px] leading-relaxed text-text-muted">{t.lead}</p>
 
-                <form noValidate onSubmit={onSubmit} className="mt-10 space-y-10">
+                <form noValidate onSubmit={onSubmit} className="ym-disable-keys ym-hide-content mt-10 space-y-10">
                   {/* Ловушка для ботов: скрыта от людей и от скринридеров. */}
                   <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
                     <label>

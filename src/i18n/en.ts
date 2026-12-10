@@ -275,7 +275,7 @@ export const en: Content = {
     title: 'Ready to present your project?',
     subtitle: 'Registration takes a couple of minutes.',
     cta: 'Register',
-    consentBefore: 'By registering, you agree to the ',
+    consentBefore: 'How we process your data is described in the ',
     consentLink: 'privacy policy',
     consentAfter: '.',
   },
@@ -300,7 +300,7 @@ export const en: Content = {
         title: 'General provisions',
         paragraphs: [
           'itecx.kz is the official website of the ITECX congress (First Fibonacci International Congress on Engineering, Technology, and Mathematics) in Kazakhstan. Here we present the congress and accept applications to take part.',
-          'We process personal data in line with the Law of the Republic of Kazakhstan “On Personal Data and Its Protection”. By submitting the application form you consent to the processing of the data it contains on the terms of this document.',
+          'We process personal data in line with the Law of the Republic of Kazakhstan “On Personal Data and Their Protection”. By ticking the consent box in the form and submitting it you consent to the processing of the data it contains on the terms of this document.',
           'If you disagree with anything below, simply do not submit the form — you can read about the congress without it.',
           'The owner and operator of the database containing participants’ personal data is AZ GROUP LLC (BIN 241140003039; 27 Askar Tokpanov St., Ak-Bulak-3, Astana, Republic of Kazakhstan). Personal data is collected and processed only with the consent of the data subject or their legal representative, given by a separate checkbox in the participant form.',
         ],
@@ -326,7 +326,7 @@ export const en: Content = {
         id: 'technical',
         title: 'Technical data',
         paragraphs: [
-          'When the form is submitted, the server briefly sees the sender’s IP address — it is used solely to cut off spam and automated submissions. The IP address is not stored in the applications database.',
+          'When the form is submitted, the server briefly sees the sender’s IP address — it is used solely to cut off spam and automated submissions. The applications database stores only an irreversible hash of the IP address, not the address itself.',
           'Traffic-source markers are stored together with the application: the utm parameters of the link you arrived through, the address of the referring site, and the page on which you opened itecx.kz. They tell the organizers which ads and publications bring participants; the markers are tied to a specific person only through the application itself.',
           'When you click a registration button, the site records only the fact that you went to the form: the time, the page language, where the button was, and the same traffic-source markers. Your name, contacts and IP address are not part of this record; to prevent abuse, the server keeps only an irreversible hash of the IP address and deletes it after one day.',
           'We do not determine your location, do not build advertising profiles, and do not track you across other websites.',
@@ -363,10 +363,7 @@ export const en: Content = {
         title: 'External services',
         paragraphs: ['The site relies on a few external services, and each of them sees only the necessary minimum:'],
         items: [
-          'Google Fonts — loads the Inter and JetBrains Mono typefaces; in doing so your browser technically discloses your IP address to the service',
           'the AZ GROUP registration system (azgroup.kz), run by the congress organizer AZ GROUP LLC: the participant form is stored in its database on servers in Kazakhstan, from where managers contact the participant',
-          'FormSubmit — mirrors each application as an email to the organizers so that none is lost',
-          'Bitrix24 — the organizers’ CRM: an application arrives there as a contact and a deal for further work',
           'hosting and database — the website and the applications table physically live on their servers',
         ],
       },
@@ -379,7 +376,7 @@ export const en: Content = {
         ],
         items: [
           'the interface language you chose — so the right version opens on your next visit',
-          'the time of your last submission — so the form cannot be resubmitted every second',
+          'traffic-source markers (utm and the site you came from) — kept for the browser tab, to understand where an application came from',
           'the organizer panel login token — for organizers only; it lives 12 hours and is erased when the tab is closed',
         ],
       },
@@ -412,7 +409,7 @@ export const en: Content = {
         items: [
           'the site runs over HTTPS only — the form travels through an encrypted channel',
           'every application is validated twice, in the browser and on the server, and database queries are parameterized',
-          'submission rate is limited: no more than 10 applications per hour from one address and 5 per day per email',
+          'submission rate is limited: no more than 20 forms per 10 minutes from one address; resending the same form does not create a duplicate',
           'the list of applications opens only after a password login; the password itself is never stored — only its hash — and the session expires after 12 hours',
           'a Content Security Policy and strict headers shield the site from embedding and third-party scripts',
         ],
@@ -489,7 +486,7 @@ export const en: Content = {
         title: 'Subject of the agreement',
         blocks: [
           '2.1. The Contractor undertakes to provide the Customer with educational services (olympiads, trainings, seminars, courses, tuition, webinars and other events), and the Customer undertakes to pay for them according to the established rates.',
-          '2.2. The list, content, dates, format, duration and cost of the services are published on the Contractor’s official website https://az-group.kz, in information letters and in official materials.',
+          '2.2. The list, content, dates, format, duration and cost of the services are published on the Contractor’s official website https://www.azgroup.kz, in information letters and in official materials.',
           '2.3. If a particular service by its nature requires a separate written agreement (including comprehensive programmes, long-term study, international trips, or cases required by the legislation of the Republic of Kazakhstan), the parties conclude a separate agreement. In that case the terms of the separate agreement prevail over the terms of this Offer.',
         ],
       },
@@ -580,7 +577,7 @@ export const en: Content = {
         { label: 'BIC', value: 'CASPKZKA', href: '' },
         { label: 'Account number', value: 'KZ04722S000042220281', href: '' },
         { label: 'E-mail', value: 'info@az-group.kz', href: 'mailto:info@az-group.kz' },
-        { label: 'Website', value: 'https://az-group.kz', href: 'https://az-group.kz' },
+        { label: 'Website', value: 'https://www.azgroup.kz', href: 'https://www.azgroup.kz' },
       ],
     },
     seo: {
@@ -844,9 +841,9 @@ export const en: Content = {
       consent: 'Please confirm you have read the regulations and the offer',
       privacy: 'We cannot accept the form without consent to personal data processing',
       guardian: 'An underage participant needs the consent of a legal representative',
-      rate: 'Too many attempts in a row. Wait a minute and try again.',
+      rate: 'Too many attempts in a row. Wait 10 minutes and try again.',
       network: 'The form could not be sent: no connection to the server. Check your internet and try again.',
-      server: 'Something went wrong on our side. Try again in a couple of minutes or message us on WhatsApp.',
+      server: 'Something went wrong on our side. Try again in a couple of minutes or email us at info@az-group.kz.',
     },
     successTitle: 'Form received',
     successNumber: 'Application number',
@@ -855,7 +852,7 @@ export const en: Content = {
     seo: {
       title: 'Register for the ITECX congress — participant form',
       description:
-        'Participant form for the ITECX International Scientific Congress: school students in grades 3–11, university students and teachers. Takes 3 minutes.',
+        'Participant form for the ITECX International Scientific Congress: school students in grades 3–11(12), university students and teachers. Takes 3 minutes.',
     },
   },
 
@@ -876,7 +873,7 @@ export const en: Content = {
     ogLocale: 'en_US',
     title: 'ITECX 2026 — International Science Congress for School and University Students in Kazakhstan',
     description:
-      'International science congress for school students (grades 3–11), university students and researchers: stages in Kazakhstan, final in Italy, Fibonacci journal.',
+      'International science congress for school students (grades 3–11(12)), university students and researchers: stages in Kazakhstan, final in Italy, Fibonacci journal.',
     keywords:
       'ITECX, ITECX 2026, international science congress for school students, international science congress for school students 2026, international scientific congress, scientific congress, student research conference Kazakhstan, science project competition for high school students, science project competition for school students 2026-2027, international science conference for students, research conference for university students, conference for college students, conference for lecturers and professors, student research project, research paper for school students, how to write a research paper as a student, science project topics for students, publish a research paper as a student, publish a research paper, student research journal, international conference with publication, Fibonacci scientific journal, Fibonacci congress, First Fibonacci International Congress on Engineering Technology and Mathematics, science project defense, poster presentation, oral presentation in English, science competition for school students, engineering project competition, STEM project, STEM congress Italy final, educational technology, engineering, technology, mathematics, robotics, artificial intelligence, information technology, science competition for grades 3–11, research supervisor for school students, conference for teachers, school participation in an international congress, school stage of the congress, national congress Kazakhstan, congress in Italy, science final in Italy, final in Italy, ITECX college, ITECX academic, Kazakhstan, science conference Astana, register for a science conference, how to apply to a science congress, research project evaluation criteria, participant guide for a science congress',
     knowsAbout: [

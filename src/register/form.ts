@@ -187,6 +187,8 @@ export async function submit(v: FormValues, lang: string, attribution: Attributi
     answers: answers(v),
     offer: OFFER_ID,
     consent: true,
+    // Отдельная галочка «согласие на обработку ПД»: без неё validate() не даст отправить анкету.
+    pdConsent: v.privacy,
     lang,
     referrer: attribution.referrer,
     utm: Object.values(utm).some(Boolean) ? utm : undefined,
