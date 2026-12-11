@@ -60,6 +60,32 @@ export function Stages() {
           </ol>
         </div>
 
+        {/* Даты сезона — из календаря AZ Group 2026–2027; зарубежные этапы отмечены красным. */}
+        <Reveal delayMs={160} className="mt-16 md:mt-20">
+          <h3 className="text-[21px] font-medium leading-snug tracking-tight text-text">{stages.calendarTitle}</h3>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {stages.calendar.map(ev => (
+              <li
+                key={ev.date}
+                className="rounded-2xl border p-5"
+                style={{
+                  borderColor: ev.abroad ? 'var(--color-accent)' : 'var(--color-hairline-strong)',
+                  background: 'var(--color-surface)',
+                }}
+              >
+                <p className="text-[17px] font-medium leading-snug tracking-tight text-text">{ev.date}</p>
+                <p className="mt-1 text-[15px] text-text-muted">{ev.place}</p>
+                <p
+                  className="mt-3 font-mono text-[12px]"
+                  style={{ color: ev.abroad ? 'var(--color-accent)' : 'var(--color-navy-soft)' }}
+                >
+                  {ev.label}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+
         <Reveal delayMs={200} className="mt-16 md:mt-20">
           <PhotoCard
             src="/images/stages.jpg"

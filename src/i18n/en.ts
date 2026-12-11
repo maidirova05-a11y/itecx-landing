@@ -97,6 +97,14 @@ export const en: Content = {
       },
     ],
     note: 'At every stage, teachers and mentors help with research, data collection, and scientific writing.',
+    calendarTitle: 'Calendar 2026–2027',
+    calendar: [
+      { date: 'January 2027', place: 'Baku', label: 'Stage abroad', abroad: true },
+      { date: '13 March 2027', place: 'Astana', label: 'National selection', abroad: false },
+      { date: '21–25 April 2027', place: 'Antalya', label: 'International stage', abroad: true },
+      { date: '24 September 2027', place: 'Astana', label: 'National selection', abroad: false },
+      { date: '1–5 December 2027', place: 'Rome', label: 'International stage', abroad: true },
+    ],
   },
 
   italyStage: {
