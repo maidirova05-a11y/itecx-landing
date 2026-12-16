@@ -538,9 +538,29 @@ app.post('/api/applications', async (req, res) => {
   vercelWaitUntil?.(submissionTask)
 })
 
+// Попытки входа с одного адреса обрабатываются строго по очереди. Иначе
+// параллельные запросы все успевали пройти loginBlocked() до того, как первая
+// неудача попадала в БД, и лимит «5 за 15 минут» обходился пачкой из сотни
+// одновременных попыток. Очередь — в памяти одного процесса (на VPS/в Docker
+// он один); последовательные запросы ведут себя ровно как раньше.
+const loginQueue = new Map()
+function oneAtATime(key, fn) {
+  const run = (loginQueue.get(key) ?? Promise.resolve()).then(fn)
+  const tail = run.catch(() => {})
+  loginQueue.set(key, tail)
+  tail.then(() => {
+    if (loginQueue.get(key) === tail) loginQueue.delete(key)
+  })
+  return run
+}
+
 app.post('/api/admin/login', async (req, res) => {
   if (!sameOrigin(req)) return res.status(403).json({ error: 'origin' })
   const ipHash = hashIp(clientIp(req))
+  return oneAtATime(ipHash, () => handleLogin(req, res, ipHash))
+})
+
+async function handleLogin(req, res, ipHash) {
   try {
     if (await loginBlocked(ipHash)) {
       return res.status(429).json({ error: 'locked', retryAfter: LOGIN_WINDOW_MIN * 60 })
@@ -557,7 +577,7 @@ app.post('/api/admin/login', async (req, res) => {
   await noteLoginFailure(ipHash).catch((e) => log.error('login failure log failed', { area: 'db', ...errFields(e) }))
   log.warn('неудачный вход в админку', { area: 'security', ip: ipHash.slice(0, 8) })
   res.status(401).json({ error: 'invalid', retryAfter: 0 })
-})
+}
 
 /** Токен панели из заголовка Authorization: Bearer … */
 function bearerOk(req) {
