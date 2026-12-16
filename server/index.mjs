@@ -131,7 +131,15 @@ app.use((_req, res) => res.status(404).type('text/plain').send('Not found'))
 // внешний трафик заходит исключительно через nginx-прокси.
 const PORT = process.env.PORT ?? '3001'
 const HOST = process.env.HOST ?? '127.0.0.1'
-const server = app.listen(Number(PORT), HOST, () => log.info('listening', { host: HOST, port: Number(PORT) }))
+// Express 5 передаёт ошибку listen (порт занят, нет прав) в этот колбэк.
+// Без проверки процесс писал «listening» и тихо выходил с кодом 0.
+const server = app.listen(Number(PORT), HOST, (err) => {
+  if (err) {
+    log.error('listen failed', { area: 'process', host: HOST, port: Number(PORT), ...errFields(err) })
+    process.exit(1)
+  }
+  log.info('listening', { host: HOST, port: Number(PORT) })
+})
 
 // Остановка по SIGTERM (docker stop, systemd): дообслуживаем текущие запросы,
 // новых не принимаем; через 10 с выходим принудительно.
