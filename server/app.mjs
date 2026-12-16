@@ -455,8 +455,11 @@ app.use((req, res, next) => {
   res.setHeader('X-Request-Id', req.id)
   if (req.path.startsWith('/api/') && req.path !== '/api/health') {
     const started = Date.now()
+    // Путь запоминаем сейчас: к 'finish' app.use('/api', …) уже срезал префикс
+    // в req.path, и 404 по /api/x попадал в лог как «/x».
+    const path = req.path
     res.on('finish', () =>
-      log.info('request', { area: 'http', id: req.id, method: req.method, path: req.path, status: res.statusCode, ms: Date.now() - started })
+      log.info('request', { area: 'http', id: req.id, method: req.method, path, status: res.statusCode, ms: Date.now() - started })
     )
   }
   next()
