@@ -91,7 +91,10 @@ if [ -z "$TARGET" ]; then
   RC=$?
   set -e
   echo
-  docker compose exec -T "$SERVICE" psql -U "$DB_USER" -d "$DB_NAME" -Xqc "$COUNT_SQL"
+  # Сбой подсчёта не должен оставить сайт остановленным (set -e вышел бы
+  # до docker compose start).
+  docker compose exec -T "$SERVICE" psql -U "$DB_USER" -d "$DB_NAME" -Xqc "$COUNT_SQL" \
+    || echo "restore: не удалось посчитать строки" >&2
   [ "${#RUNNING[@]}" -eq 0 ] || docker compose start "${RUNNING[@]}"
 else
   HOST=$(sed -nE 's#^[a-z]+://([^@/]*@)?([^:/?]+).*#\2#p' <<<"$TARGET")
