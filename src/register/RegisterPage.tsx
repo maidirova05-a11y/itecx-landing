@@ -160,7 +160,7 @@ export function RegisterPage() {
         <Container>
           <div className="mx-auto max-w-2xl">
             <SectionKicker>{t.kicker}</SectionKicker>
-            <h1 className="mt-6 text-[34px] font-medium leading-tight tracking-tight text-text sm:text-[44px]">
+            <h1 className="mt-6 text-[clamp(26px,8.3vw,34px)] font-medium leading-tight tracking-tight text-text sm:text-[44px]">
               {state === 'done' ? t.successTitle : t.title}
             </h1>
 

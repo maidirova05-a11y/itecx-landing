@@ -65,7 +65,7 @@ export function PolozheniePage() {
             </Reveal>
 
             <Reveal delayMs={70}>
-              <h1 className="mt-6 text-[34px] font-medium leading-tight tracking-tight text-text sm:text-[44px]">
+              <h1 className="mt-6 text-[clamp(26px,8.3vw,34px)] font-medium leading-tight tracking-tight text-text sm:text-[44px]">
                 {doc.title}
               </h1>
               <p className="mt-3 font-mono text-[13px] leading-relaxed text-text-faint">{doc.fullName}</p>

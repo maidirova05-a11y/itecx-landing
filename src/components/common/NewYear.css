@@ -3,7 +3,9 @@
 .ny-garland i { position: absolute; inset: 0; background-repeat: repeat-x; }
 .ny-garland i:nth-child(3) { opacity: 0.15; }
 
-.ny-snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* Пока идёт снег, звёзды не мерцают: лишнее движение только нагружает компьютер */
+.hero-sky:has(.ny-snow) .sf-star { animation: none; opacity: 0.35; }
+.ny-snow { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
 
 /* Снежные шапки на верхних концах X: те же координаты, что у .hero-x */
 .ny-caps { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: #eef6ff; }
@@ -20,17 +22,15 @@
 .ny-greeting button { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; cursor: pointer; }
 .ny-greeting button[data-on='false'] { opacity: 0.55; }
 
+/* Переключает startLights() раз в 1,8 с */
+.ny-b .ny-garland i:nth-child(3) { opacity: 1; }
+.ny-b .ny-garland i:nth-child(2), .ny-b .ny-light:nth-child(3n), html:not(.ny-b) .ny-light:nth-child(3n + 1) { opacity: 0.15; }
+
 @media (max-width: 1023px) { .ny-fir.wide { display: none; } }
 @media (max-width: 767px) { .ny-greeting { top: 9px; font-size: 15px; } }
 
 @media (prefers-reduced-motion: no-preference) {
-  .ny-garland i:nth-child(2) { animation: nyBlink 3.6s ease-in-out infinite; }
-  .ny-garland i:nth-child(3) { opacity: 1; animation: nyBlink 3.6s ease-in-out -1.8s infinite; }
   .ny-caps { animation: heroFade 1.2s var(--ease-out-soft) var(--t-tag) both; }
   .ny-greeting { animation: heroFade 1s var(--ease-out-soft) var(--t-copy) both; }
-  .ny-light { animation: nyBlink 3s ease-in-out infinite; }
-  .ny-light:nth-child(3n) { animation-delay: -1s; }
-  .ny-light:nth-child(3n + 1) { animation-delay: -2s; }
-  @keyframes nyBlink { 50% { opacity: 0.15; } }
 }
 @media print { .ny-garland, .ny-snow, .ny-caps, .ny-frost, .ny-fir, .ny-greeting { display: none !important; } }

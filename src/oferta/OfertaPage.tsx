@@ -39,7 +39,7 @@ export function OfertaPage() {
             </Reveal>
 
             <Reveal delayMs={70}>
-              <h1 className="mt-6 text-[34px] font-medium leading-tight tracking-tight text-text sm:text-[44px]">
+              <h1 className="mt-6 text-[clamp(26px,8.3vw,34px)] font-medium leading-tight tracking-tight text-text sm:text-[44px]">
                 {oferta.title}
               </h1>
 
