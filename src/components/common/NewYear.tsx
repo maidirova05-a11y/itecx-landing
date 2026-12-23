@@ -73,12 +73,23 @@ export function PlanetWinter() {
   )
 }
 
+/** Снежинки ITECX: с буквой X на концах лучей и «атом» из трёх орбит. */
+const SNOW = {
+  color: '#e6f0ff',
+  density: 12000,
+  shapes: [
+    { arm: 'M0 0V-6.2M-1.9-9.8 1.9-6M1.9-9.8-1.9-6', n: 6 },
+    { arm: 'M0-10C3.4-10 3.4 10 0 10C-3.4 10-3.4-10 0-10M0-1.4A1.4 1.4 0 0 1 0 1.4', n: 3 },
+  ],
+  colors: ['#eaf3ff', '#8fc1ff', '#eaf3ff', '#8fc1ff', '#ff4a57'],
+}
+
 /** Снегопад за логотипом и планетой, поздравление под горизонтом и выключатель снега. */
 export function SnowSky({ on }: { on: boolean }) {
   const year = useNewYear()
   const canvas = useRef<HTMLCanvasElement>(null)
   const active = Boolean(year) && on
-  useEffect(() => (active && canvas.current ? startSnow(canvas.current, { color: '#e6f0ff', density: 10000 }) : undefined), [active])
+  useEffect(() => (active && canvas.current ? startSnow(canvas.current, SNOW) : undefined), [active])
   return active ? <canvas ref={canvas} className="ny-snow" aria-hidden="true" /> : null
 }
 
