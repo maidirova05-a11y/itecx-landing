@@ -866,6 +866,9 @@ export const kk: Content = {
 
   ui: {
     skipLink: 'Мазмұнға өту',
+    newYear: 'Жаңа {year} жыл құтты болсын!',
+    snowOn: 'Қарды қосу',
+    snowOff: 'Қарды өшіру',
     menuOpen: 'Мәзірді ашу',
     menuClose: 'Мәзірді жабу',
     mainNavAria: 'Негізгі навигация',

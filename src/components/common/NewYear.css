@@ -1,0 +1,36 @@
+/* Новогоднее оформление (NewYear.tsx): классы ny-* есть на странице только в сезон. */
+.ny-garland { position: absolute; z-index: -1; inset: 0 0 auto; height: 22px; overflow: hidden; pointer-events: none; }
+.ny-garland i { position: absolute; inset: 0; background-repeat: repeat-x; }
+.ny-garland i:nth-child(3) { opacity: 0.15; }
+
+.ny-snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* Снежные шапки на верхних концах X: те же координаты, что у .hero-x */
+.ny-caps { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: #eef6ff; }
+
+/* Иней вдоль горизонта и ели, стоящие по дуге планеты: поворот вокруг её центра */
+.ny-frost {
+  position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  box-shadow: inset 0 5px 5px -1px rgb(238 246 255 / 0.95), inset 0 16px 22px -8px rgb(205 226 255 / 0.55);
+}
+.ny-fir { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: rotate(var(--a)) translateY(calc(var(--planet-d) / -2)); }
+.ny-fir svg { position: absolute; bottom: -4px; left: calc(var(--h) * -0.4); width: calc(var(--h) * 0.8); height: var(--h); overflow: visible; }
+
+.ny-greeting { position: absolute; inset: 14px 0 auto; display: flex; align-items: center; justify-content: center; gap: 4px; margin: 0; font-size: 16px; font-weight: 500; color: #ffd98a; }
+.ny-greeting button { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; cursor: pointer; }
+.ny-greeting button[data-on='false'] { opacity: 0.55; }
+
+@media (max-width: 1023px) { .ny-fir.wide { display: none; } }
+@media (max-width: 767px) { .ny-greeting { top: 9px; font-size: 15px; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ny-garland i:nth-child(2) { animation: nyBlink 3.6s ease-in-out infinite; }
+  .ny-garland i:nth-child(3) { opacity: 1; animation: nyBlink 3.6s ease-in-out -1.8s infinite; }
+  .ny-caps { animation: heroFade 1.2s var(--ease-out-soft) var(--t-tag) both; }
+  .ny-greeting { animation: heroFade 1s var(--ease-out-soft) var(--t-copy) both; }
+  .ny-light { animation: nyBlink 3s ease-in-out infinite; }
+  .ny-light:nth-child(3n) { animation-delay: -1s; }
+  .ny-light:nth-child(3n + 1) { animation-delay: -2s; }
+  @keyframes nyBlink { 50% { opacity: 0.15; } }
+}
+@media print { .ny-garland, .ny-snow, .ny-caps, .ny-frost, .ny-fir, .ny-greeting { display: none !important; } }

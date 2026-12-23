@@ -894,6 +894,9 @@ export const ru = {
 
   ui: {
     skipLink: 'Перейти к содержимому',
+    newYear: 'С Новым {year} годом!',
+    snowOn: 'Включить снег',
+    snowOff: 'Выключить снег',
     menuOpen: 'Открыть меню',
     menuClose: 'Закрыть меню',
     mainNavAria: 'Основная навигация',

@@ -866,6 +866,9 @@ export const en: Content = {
 
   ui: {
     skipLink: 'Skip to content',
+    newYear: 'Happy New Year {year}!',
+    snowOn: 'Turn the snow on',
+    snowOff: 'Turn the snow off',
     menuOpen: 'Open menu',
     menuClose: 'Close menu',
     mainNavAria: 'Main navigation',

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Container } from './Container'
 import { LangSwitcher } from './Navbar'
 import { BrandMark } from '../common/BrandMark'
+import { Garland } from '../common/NewYear'
 import { pathFor, useLanguage } from '../../i18n'
 
 /**
@@ -26,6 +27,7 @@ export function SubpageHeader({ children }: { children?: ReactNode }) {
         WebkitBackdropFilter: 'blur(20px)',
       }}
     >
+      <Garland />
       <Container className="flex h-20 items-center justify-between gap-4">
         <a href={home} className="press inline-flex items-center" aria-label="ITECX">
           <BrandMark size={44} fontSize={14} />
