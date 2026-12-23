@@ -1,8 +1,12 @@
+import { useEffect, useState } from 'react'
 import { Container } from './Container'
 import { BrandMark } from '../common/BrandMark'
 import { pathFor, useLanguage } from '../../i18n'
 
 export function Footer() {
+  // Разметка запекается при сборке: год подставляем в браузере, иначе с 1 января он не совпал бы при гидратации.
+  const [year, setYear] = useState<number>()
+  useEffect(() => setYear(new Date().getFullYear()), [])
   const { lang, content } = useLanguage()
   const { nav, footer, ui } = content
 
@@ -35,7 +39,7 @@ export function Footer() {
           className="border-t pt-6 text-[12px] text-text-faint"
           style={{ borderColor: 'var(--color-hairline)' }}
         >
-          © {new Date().getFullYear()} ITECX
+          © {year} ITECX
         </div>
       </Container>
     </footer>

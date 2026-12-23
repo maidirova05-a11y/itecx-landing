@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Container } from './Container'
 import { BrandMark } from '../common/BrandMark'
+import { Garland } from '../common/NewYear'
 import { LANGS, pathFor, preloadDictionary, useLanguage } from '../../i18n'
 
 /** Общий для лендинга и /privacy — переключатель один и тот же на обеих страницах. */
@@ -104,6 +105,7 @@ export function Navbar() {
         transitionTimingFunction: 'var(--ease-micro)',
       }}
     >
+      <Garland />
       <Container className="flex h-20 items-center justify-between gap-4">
         <a href="#top" className="press inline-flex items-center">
           <BrandMark size={44} fontSize={14} />

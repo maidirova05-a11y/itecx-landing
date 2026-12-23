@@ -1,6 +1,7 @@
 import './Hero.css'
 import { Container } from '../layout/Container'
 import { StarField } from '../common/StarField'
+import { Greeting, PlanetWinter, SnowCaps, SnowSky, useSnow } from '../common/NewYear'
 import { useContent } from '../../i18n'
 
 /* Same bowtie geometry as BrandMark (viewBox 420×520, waist at 210,250) —
@@ -25,11 +26,13 @@ const WORDMARK = ['I', 'T', 'E', 'C', 'X']
  */
 export function Hero() {
   const { hero } = useContent()
+  const [snow, setSnow] = useSnow()
 
   return (
     <section id="top" className="hero relative flex min-h-[100svh] w-full flex-col overflow-hidden bg-ink">
       <div aria-hidden="true" className="hero-sky">
         <StarField />
+        <SnowSky on={snow} />
       </div>
 
       {/* Stage: the X lockup is centred here, the horizon sits on its bottom edge */}
@@ -52,6 +55,7 @@ export function Hero() {
               <path key={d} d={d} fill="url(#hero-x-fill)" />
             ))}
           </svg>
+          <SnowCaps />
 
           <div className="hero-wordmark">
             <span className="hero-wordmark-text">
@@ -75,9 +79,11 @@ export function Hero() {
         <div aria-hidden="true" className="hero-planet-wrap">
           <div className="hero-atmosphere" />
           <div className="hero-planet" />
+          <PlanetWinter />
         </div>
 
         <Container className="relative flex flex-col items-center pb-20 pt-14 text-center md:pb-24 md:pt-20">
+          <Greeting snow={snow} onSnow={setSnow} />
           <span
             className="hero-copy inline-flex items-center rounded-full border px-4 py-1.5 font-mono text-[13px] text-text-muted"
             style={{ borderColor: 'var(--color-hairline-strong)', animationDelay: 'var(--t-copy)' }}
