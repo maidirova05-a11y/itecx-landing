@@ -12,7 +12,8 @@
 .sf-star {
   position: absolute;
   transform: scale(var(--sf-scale, 1));
-  animation: sfTwinkle var(--sf-dur, 3s) ease-in-out infinite;
+  /* Шаги по 0,2 с на общих тактах: плавное мерцание заставляло браузер перерисовывать экран 60 раз в секунду */
+  animation: sfTwinkle var(--sf-dur, 3.2s) var(--sf-steps, steps(8)) infinite;
   animation-delay: var(--sf-delay, 0s);
 }
 

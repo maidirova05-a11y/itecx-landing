@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useContent } from '../../i18n'
-import { garland, newYear, readSnow, saveSnow, startSnow } from '../../lib/newyear'
+import { garland, newYear, readSnow, saveSnow, startLights, startSnow } from '../../lib/newyear'
 import './NewYear.css'
 
 /** Год поздравления или null вне сезона. Разметка запекается при сборке, поэтому
@@ -15,7 +15,9 @@ const LIGHTS = garland('#46546b', ['#ff4a57', '#8fc1ff', '#ffd98a'])
 
 /** Гирлянда по верхнему краю шапки. */
 export function Garland() {
-  if (!useNewYear()) return null
+  const year = useNewYear()
+  useEffect(() => (year ? startLights() : undefined), [year])
+  if (!year) return null
   return (
     <div className="ny-garland" aria-hidden="true">
       {LIGHTS.map((backgroundImage, i) => (
@@ -87,10 +89,10 @@ const SNOW = {
 /** Снегопад за логотипом и планетой, поздравление под горизонтом и выключатель снега. */
 export function SnowSky({ on }: { on: boolean }) {
   const year = useNewYear()
-  const canvas = useRef<HTMLCanvasElement>(null)
+  const sky = useRef<HTMLDivElement>(null)
   const active = Boolean(year) && on
-  useEffect(() => (active && canvas.current ? startSnow(canvas.current, SNOW) : undefined), [active])
-  return active ? <canvas ref={canvas} className="ny-snow" aria-hidden="true" /> : null
+  useEffect(() => (active && sky.current ? startSnow(sky.current, SNOW) : undefined), [active])
+  return active ? <div ref={sky} className="ny-snow" aria-hidden="true" /> : null
 }
 
 export function useSnow() {
